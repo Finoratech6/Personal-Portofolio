@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Personal Portfolio dan Curriculum Vitae">
+
+<title>Personal Portfolio | My Profile</title>
+
+<style>
+:root {
+    --bg: #080d18;
+    --card: #111a2b;
+    --primary: #65aaff;
+    --text: #f3f6ff;
+    --muted: #a3aec2;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,24,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.tag {
+    color: var(--primary);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 550px;
+    margin-bottom: 28px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #07101f;
+    font-weight: bold;
+    font-size: 13px;
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    opacity: .85;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.profile-image {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 0 45px rgba(101,170,255,.15);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-placeholder {
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* SECTION */
+
+section {
+    padding: 75px 0;
+    border-top: 1px solid var(--border);
+}
+
+.section-title {
+    margin-bottom: 35px;
+}
+
+.section-title small {
+    color: var(--primary);
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-top: 5px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.date {
+    font-size: 12px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+/* ABOUT */
+
+.about-content {
+    color: var(--muted);
+    max-width: 850px;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    padding: 10px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.skill:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: linear-gradient(135deg,#142641,#101827);
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 10px 0 25px;
+}
+
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.contact-item {
+    background: var(--card);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .profile-image {
+        width: 175px;
+        height: 175px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .contact-box {
+        padding: 25px;
+    }
+}
+
+/* PDF / PRINT */
+
+@media print {
+    :root {
+        --bg: white;
+        --card: white;
+        --text: #111;
+        --muted: #444;
+        --primary: #245c9b;
+        --border: #ddd;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    nav, .buttons, footer {
+        display: none !important;
+    }
+
+    section {
+        padding: 25px 0;
+        break-inside: avoid;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 30px 0;
+    }
+
+    .card {
+        break-inside: avoid;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<div class="container nav-content">
+    <div class="logo">MY<span>PORTFOLIO.</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero container" id="home">
+<div class="hero-content">
+
+    <div class="hero-text">
+        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>Halo, Saya <span>Nama Kamu</span></h1>
+
+        <p>
+            Saya adalah individu yang memiliki ketertarikan
+            pada teknologi, bisnis digital, pengembangan aplikasi,
+            dan dunia kreativitas. Saya senang mempelajari hal baru
+            serta mengembangkan kemampuan untuk masa depan.
+        </p>
+
+        <div class="buttons">
+            <a href="#contact" class="btn">Hubungi Saya</a>
+            <button class="btn btn-outline" onclick="window.print()">
+                Download CV PDF
+            </button>
+        </div>
+    </div>
+
+    <div class="profile-image">
+        <!-- Ganti profile.jpg dengan foto kamu -->
+        <img src="profile.jpg"
+        alt="Foto Profil"
+        onerror="this.style.display='none';document.getElementById('placeholder').style.display='block'">
+
+        <div class="profile-placeholder" id="placeholder">
+            FOTO<br>PROFIL
+        </div>
+    </div>
+
+</div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container reveal">
+
+    <div class="section-title">
+        <small>INTRODUCTION</small>
+        <h2>Tentang Saya</h2>
+        <p>Mengenal lebih jauh tentang diri saya.</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            Perkenalkan, nama saya <b>Nama Kamu</b>.
+            Saya merupakan seseorang yang memiliki semangat
+            belajar, beradaptasi, dan berkembang.
+
+            Saya tertarik dengan teknologi digital, pengembangan
+            website, investasi, serta dunia bisnis dan startup.
+
+            Saya percaya bahwa pengalaman, konsistensi, dan
+            kemauan untuk terus belajar merupakan bagian penting
+            dalam membangun masa depan yang lebih baik.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- PERSONAL DATA -->
+
+<section id="profile">
+<div class="container reveal">
+
+    <div class="section-title">
+        <small>PERSONAL INFORMATION</small>
+        <h2>Informasi Pribadi</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Identitas</h3>
+            <p>Nama: Nama Lengkap</p>
+            <p>Tempat, Tanggal Lahir: Isi di sini</p>
+            <p>Alamat: Isi di sini</p>
+            <p>Email: emailkamu@gmail.com</p>
+        </div>
+
+        <div class="card">
+            <h3>Informasi Tambahan</h3>
+            <p>Kewarganegaraan: Indonesia</p>
+            <p>Status: Isi di sini</p>
+            <p>Bahasa: Indonesia</p>
+            <p>Domisili: Kota Kamu</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container reveal">
+
+    <div class="section-title">
+        <small>MY BACKGROUND</small>
+        <h2>Riwayat Pendidikan</h2>
+        <p>Perjalanan pendidikan saya.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="date">TAHUN - TAHUN</div>
+            <h3>Nama Sekolah</h3>
+            <p>Jenjang pendidikan terakhir.</p>
+        </div>
+
+        <div class="card">
+            <div class="date">TAHUN - TAHUN</div>
+            <h3>Nama Sekolah Sebelumnya</h3>
+            <p>Riwayat pendidikan sebelumnya.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="container reveal">
+
+    <div class="section-title">
+        <small>MY JOURNEY</small>
+        <h2>Pengalaman</h2>
+        <p>Pengalaman kerja dan kegiatan yang pernah dilakukan.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="date">TAHUN - SEKARANG</div>
+            <h3>Pengalaman Kerja</h3>
+            <p>
+                Tuliskan nama perusahaan, posisi,
+                tanggung jawab, dan pengalaman kerja.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="date">TAHUN</div>
+            <h3>Pengalaman Lainnya</h3>
+            <p>
+                Tuliskan pengalaman organisasi,
+                kegiatan, atau pencapaian.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container reveal">
+
+    <div class="section-title">
+        <small>WHAT I CAN DO</small>
+        <h2>Keahlian Saya</h2>
+        <p>Kemampuan dan bidang yang sedang saya kembangkan.</p>
+    </div>
+
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">GitHub</div>
+        <div class="skill">Web Development</div>
+        <div class="skill">UI/UX Design</div>
+        <div class="skill">Digital Technology</div>
+        <div class="skill">Problem Solving</div>
+        <div class="skill">Communication</div>
+        <div class="skill">Teamwork</div>
+        <div class="skill">Creative Thinking</div>
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container reveal">
+
+    <div class="section-title">
+        <small>MY WORK</small>
+        <h2>Proyek Saya</h2>
+        <p>Beberapa proyek yang sedang dan telah dikembangkan.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>FinoraTech Keuangan</h3>
+            <p>
+                Proyek aplikasi pencatatan dan pengelolaan
+                keuangan pribadi berbasis digital.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Catatan Pro</h3>
+            <p>
+                Aplikasi pencatatan digital dengan
+                konsep modern dan produktivitas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>ShiftKu</h3>
+            <p>
+                Sistem pengelolaan jadwal kerja
+                dan pembagian shift.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Finora Learn</h3>
+            <p>
+                Konsep platform pembelajaran teknologi
+                dan pengembangan digital.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container reveal">
+
+    <div class="contact-box">
+        <div class="section-title">
+            <small>GET IN TOUCH</small>
+            <h2>Mari Terhubung</h2>
+        </div>
+
+        <p>
+            Terbuka untuk peluang kerja sama,
+            pengalaman baru, dan pengembangan profesional.
+        </p>
+
+        <div class="contact-list">
+
+            <a class="contact-item"
+            href="mailto:emailkamu@gmail.com">
+                Email
+            </a>
+
+            <a class="contact-item"
+            href="https://github.com/username"
+            target="_blank">
+                GitHub
+            </a>
+
+            <a class="contact-item"
+            href="https://www.linkedin.com/"
+            target="_blank">
+                LinkedIn
+            </a>
+
+            <a class="contact-item"
+            href="https://wa.me/628xxxxxxxxxx"
+            target="_blank">
+                WhatsApp
+            </a>
+
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© <span id="year"></span> Nama Kamu. All Rights Reserved.</p>
+    <p>Designed with passion and creativity.</p>
+</footer>
+
+<script>
+
+// TAHUN OTOMATIS
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+// SCROLL ANIMATION
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.1
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
