@@ -4,404 +4,671 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="Personal Portfolio dan Curriculum Vitae">
 
-<title>Personal Portfolio | My Profile</title>
+<title>Personal Portfolio | Premium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #080d18;
-    --card: #111a2b;
-    --primary: #65aaff;
-    --text: #f3f6ff;
-    --muted: #a3aec2;
-    --border: rgba(255,255,255,.09);
+    --bg:#080d18;
+    --surface:#101827;
+    --card:#131e30;
+    --text:#f4f7ff;
+    --muted:#929fb5;
+    --accent:#8bbcff;
+    --accent2:#b5d6ff;
+    --border:rgba(255,255,255,.09);
+    --shadow:0 20px 60px rgba(0,0,0,.22);
+}
+
+.light {
+    --bg:#f4f6fb;
+    --surface:#ffffff;
+    --card:#ffffff;
+    --text:#172238;
+    --muted:#738096;
+    --accent:#426fe0;
+    --accent2:#6b8fe9;
+    --border:rgba(20,35,60,.1);
+    --shadow:0 15px 40px rgba(30,50,90,.07);
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    line-height:1.7;
+    transition:background .3s,color .3s;
+}
+
+button,input,textarea {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
+    text-decoration:none;
+    color:inherit;
 }
 
 .container {
-    width: 90%;
-    max-width: 1100px;
-    margin: auto;
+    width:min(1120px,90%);
+    margin:auto;
 }
 
-/* NAVBAR */
+/* NAVIGATION */
 
 nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(8,13,24,.94);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(8,13,24,.88);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
 }
 
-.nav-content {
-    height: 70px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.light nav {
+    background:rgba(255,255,255,.9);
+}
+
+.navbar {
+    min-height:76px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--primary);
+    font-family:'Outfit',sans-serif;
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:-1px;
 }
 
-.nav-links {
-    display: flex;
-    gap: 25px;
+.logo span {
+    color:var(--accent);
 }
 
-.nav-links a {
-    font-size: 13px;
-    color: var(--muted);
-    transition: .3s;
+.nav-actions {
+    display:flex;
+    gap:9px;
 }
 
-.nav-links a:hover {
-    color: var(--primary);
+.icon-btn {
+    width:42px;
+    height:42px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:12px;
+    font-size:16px;
+}
+
+.icon-btn:hover {
+    border-color:var(--accent);
+}
+
+/* ADMIN */
+
+.admin-panel {
+    display:none;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    padding:20px 0;
+}
+
+.admin-panel.active {
+    display:block;
+}
+
+.admin-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    gap:10px;
+}
+
+.admin-heading h3 {
+    font-size:15px;
+}
+
+.admin-heading span {
+    color:var(--accent);
+    font-size:11px;
+}
+
+.admin-tools {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+}
+
+.tool-btn {
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:10px 14px;
+    border-radius:9px;
+    color:var(--text);
+    font-size:12px;
+    transition:.2s;
+}
+
+.tool-btn:hover {
+    border-color:var(--accent);
+    color:var(--accent);
 }
 
 /* HERO */
 
 .hero {
-    min-height: 580px;
-    display: flex;
-    align-items: center;
-    padding: 80px 0;
+    min-height:620px;
+    display:flex;
+    align-items:center;
+    padding:80px 0;
+    position:relative;
+}
+
+.hero::before {
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:var(--accent);
+    opacity:.055;
+    filter:blur(120px);
+    right:0;
+    top:80px;
+    pointer-events:none;
 }
 
 .hero-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+    width:100%;
 }
 
 .hero-text {
-    max-width: 650px;
+    max-width:660px;
 }
 
-.tag {
-    color: var(--primary);
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+.eyebrow {
+    color:var(--accent);
+    font-size:11px;
+    letter-spacing:4px;
+    font-weight:700;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    line-height: 1.15;
-    margin: 18px 0;
+    font-family:'Outfit',sans-serif;
+    font-size:clamp(43px,7vw,76px);
+    line-height:1.08;
+    letter-spacing:-3px;
+    margin:22px 0;
 }
 
 .hero h1 span {
-    color: var(--primary);
+    color:var(--accent);
 }
 
-.hero p {
-    color: var(--muted);
-    max-width: 550px;
-    margin-bottom: 28px;
+.hero h3 {
+    font-size:18px;
+    font-weight:500;
+    margin-bottom:17px;
+}
+
+.hero-description {
+    color:var(--muted);
+    font-size:14px;
+    max-width:550px;
+    margin-bottom:30px;
 }
 
 .buttons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
 }
 
 .btn {
-    display: inline-block;
-    padding: 12px 23px;
-    border-radius: 8px;
-    background: var(--primary);
-    color: #07101f;
-    font-weight: bold;
-    font-size: 13px;
-    border: 1px solid var(--primary);
-    cursor: pointer;
-    transition: .3s;
+    padding:13px 22px;
+    border-radius:10px;
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:#08101e;
+    font-weight:700;
+    font-size:12px;
+    transition:.3s;
 }
 
 .btn:hover {
-    transform: translateY(-3px);
-    opacity: .85;
+    transform:translateY(-3px);
+    box-shadow:0 8px 25px rgba(100,160,255,.2);
 }
 
 .btn-outline {
-    background: transparent;
-    color: var(--text);
-    border-color: var(--border);
+    background:transparent;
+    color:var(--text);
+    border-color:var(--border);
 }
 
-.profile-image {
-    width: 230px;
-    height: 230px;
-    border-radius: 50%;
-    border: 4px solid var(--primary);
-    background: var(--card);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: 0 0 45px rgba(101,170,255,.15);
+/* PROFILE */
+
+.profile-wrap {
+    text-align:center;
+    flex-shrink:0;
 }
 
-.profile-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.profile {
+    width:245px;
+    height:245px;
+    border-radius:50%;
+    padding:7px;
+    border:1px solid var(--accent);
+    background:linear-gradient(135deg,#172944,#0b1220);
+    box-shadow:0 0 60px rgba(100,160,255,.12);
+    overflow:hidden;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.profile img {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
 }
 
 .profile-placeholder {
-    color: var(--muted);
-    text-align: center;
-    font-size: 13px;
+    font-family:'Outfit',sans-serif;
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:3px;
+}
+
+.profile-caption {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:15px;
 }
 
 /* SECTION */
 
 section {
-    padding: 75px 0;
-    border-top: 1px solid var(--border);
+    padding:85px 0;
+    border-top:1px solid var(--border);
 }
 
-.section-title {
-    margin-bottom: 35px;
+.section-heading {
+    margin-bottom:35px;
 }
 
-.section-title small {
-    color: var(--primary);
-    letter-spacing: 3px;
+.section-heading small {
+    color:var(--accent);
+    font-size:10px;
+    letter-spacing:4px;
+    font-weight:700;
 }
 
-.section-title h2 {
-    font-size: 32px;
-    margin-top: 5px;
+.section-heading h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:35px;
+    letter-spacing:-1px;
+    margin-top:7px;
 }
 
-.section-title p {
-    color: var(--muted);
-    font-size: 14px;
+.section-heading p {
+    color:var(--muted);
+    font-size:13px;
 }
 
 /* CARDS */
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
 }
 
 .card {
-    background: var(--card);
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    transition: .3s;
+    background:linear-gradient(145deg,var(--card),var(--surface));
+    padding:28px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    position:relative;
+    transition:.3s;
+    box-shadow:var(--shadow);
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    border-color: var(--primary);
+    transform:translateY(-5px);
+    border-color:var(--accent);
 }
 
 .card h3 {
-    color: var(--primary);
-    margin-bottom: 8px;
+    color:var(--accent);
+    font-family:'Outfit',sans-serif;
+    font-size:18px;
+    margin-bottom:10px;
 }
 
 .card p {
-    color: var(--muted);
-    font-size: 14px;
+    color:var(--muted);
+    font-size:13px;
+    white-space:pre-wrap;
 }
 
-.date {
-    font-size: 12px;
-    color: var(--primary);
-    margin-bottom: 8px;
+.card-date {
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:9px;
 }
 
 /* ABOUT */
 
-.about-content {
-    color: var(--muted);
-    max-width: 850px;
+.about-text {
+    color:var(--muted);
+    font-size:14px;
+    white-space:pre-wrap;
 }
 
 /* SKILLS */
 
 .skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
 }
 
 .skill {
-    padding: 10px 18px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-size: 13px;
-    transition: .3s;
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:11px 18px;
+    border-radius:10px;
+    font-size:12px;
+    transition:.3s;
 }
 
 .skill:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    border-color:var(--accent);
+    color:var(--accent);
 }
 
 /* CONTACT */
 
 .contact-box {
-    background: linear-gradient(135deg,#142641,#101827);
-    padding: 40px;
-    border-radius: 15px;
-    border: 1px solid var(--border);
+    background:
+        radial-gradient(circle at top right,rgba(100,170,255,.13),transparent 50%),
+        var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:45px;
+    box-shadow:var(--shadow);
+}
+
+.contact-box h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:35px;
+    margin:10px 0;
 }
 
 .contact-box p {
-    color: var(--muted);
-    margin: 10px 0 25px;
+    color:var(--muted);
+    font-size:13px;
 }
 
-.contact-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+.contact-links {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:25px;
 }
 
-.contact-item {
-    background: var(--card);
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-size: 13px;
-    border: 1px solid var(--border);
+.contact-links a {
+    background:var(--surface);
+    padding:12px 18px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    font-size:12px;
 }
 
-/* FOOTER */
+.contact-links a:hover {
+    color:var(--accent);
+    border-color:var(--accent);
+}
+
+/* EDIT CONTROLS */
+
+.edit-btn {
+    display:none;
+    position:absolute;
+    right:15px;
+    top:15px;
+    padding:7px 12px;
+    background:var(--accent);
+    border:0;
+    border-radius:7px;
+    color:#07101e;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.admin .edit-btn {
+    display:block;
+}
+
+.admin .profile {
+    border-style:dashed;
+}
 
 footer {
-    padding: 25px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-    border-top: 1px solid var(--border);
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* MODAL */
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(8px);
+    padding:20px;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal.active {
+    display:flex;
+}
+
+.modal-content {
+    width:100%;
+    max-width:480px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:28px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+}
+
+.modal-content h3 {
+    font-family:'Outfit',sans-serif;
+    margin-bottom:20px;
+}
+
+.form-group {
+    margin-bottom:15px;
+}
+
+.form-group label {
+    display:block;
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:6px;
+}
+
+.form-group input,
+.form-group textarea {
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    border-radius:9px;
+    outline:none;
+    font-size:13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color:var(--accent);
+}
+
+.form-group textarea {
+    min-height:100px;
+    resize:vertical;
+}
+
+.modal-actions {
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.modal-actions button {
+    flex:1;
+}
+
+.danger {
+    background:#c94250;
+    color:white;
+    border:0;
+    padding:11px;
+    border-radius:8px;
 }
 
 /* ANIMATION */
 
 .reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: .7s;
+    opacity:0;
+    transform:translateY(25px);
+    transition:.7s;
 }
 
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
 }
 
 /* MOBILE */
 
 @media(max-width:750px) {
-    .nav-links {
-        display: none;
+    .hero {
+        padding:60px 0;
+        text-align:center;
     }
 
     .hero-content {
-        flex-direction: column-reverse;
-        text-align: center;
+        flex-direction:column-reverse;
+        gap:35px;
     }
 
     .hero-text {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
     }
 
-    .hero {
-        padding: 65px 0;
+    .hero h1 {
+        font-size:46px;
     }
 
-    .profile-image {
-        width: 175px;
-        height: 175px;
+    .profile {
+        width:190px;
+        height:190px;
     }
 
     .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 
-    .section-title h2 {
-        font-size: 27px;
+    .section-heading h2 {
+        font-size:29px;
     }
 
     .contact-box {
-        padding: 25px;
+        padding:28px;
     }
 }
 
-/* PDF / PRINT */
+/* PRINT */
 
 @media print {
-    :root {
-        --bg: white;
-        --card: white;
-        --text: #111;
-        --muted: #444;
-        --primary: #245c9b;
-        --border: #ddd;
+    nav,.admin-panel,.edit-btn,.buttons,
+    .profile-caption,footer {
+        display:none!important;
     }
 
     body {
-        background: white;
-        color: black;
+        background:white!important;
+        color:black!important;
     }
 
-    nav, .buttons, footer {
-        display: none !important;
+    :root {
+        --bg:white;
+        --card:white;
+        --surface:white;
+        --text:black;
+        --muted:#444;
+        --accent:#315d9b;
+        --border:#ddd;
     }
 
     section {
-        padding: 25px 0;
-        break-inside: avoid;
+        padding:25px 0;
+        break-inside:avoid;
     }
 
     .hero {
-        min-height: auto;
-        padding: 30px 0;
+        min-height:auto;
+        padding:25px 0;
     }
 
     .card {
-        break-inside: avoid;
+        break-inside:avoid;
+        box-shadow:none;
     }
 
     .reveal {
-        opacity: 1;
-        transform: none;
+        opacity:1;
+        transform:none;
     }
 }
 </style>
@@ -409,23 +676,44 @@ footer {
 
 <body>
 
-<!-- NAVBAR -->
-
 <nav>
-<div class="container nav-content">
+<div class="container navbar">
     <div class="logo">MY<span>PORTFOLIO.</span></div>
 
-    <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+    <div class="nav-actions">
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Ganti tema">◐</button>
+        <button class="icon-btn" onclick="adminLogin()" aria-label="Admin">⚙</button>
     </div>
 </div>
 </nav>
+
+<!-- ADMIN PANEL -->
+
+<div class="admin-panel" id="adminPanel">
+<div class="container">
+
+    <div class="admin-heading">
+        <h3>Control Center</h3>
+        <span>● ADMIN MODE ACTIVE</span>
+    </div>
+
+    <div class="admin-tools">
+        <button class="tool-btn" onclick="editProfile()">✎ Profil</button>
+        <button class="tool-btn" onclick="uploadPhoto()">▣ Foto</button>
+        <button class="tool-btn" onclick="addItem('education')">+ Pendidikan</button>
+        <button class="tool-btn" onclick="addItem('experience')">+ Pengalaman</button>
+        <button class="tool-btn" onclick="addItem('skills')">+ Keahlian</button>
+        <button class="tool-btn" onclick="addItem('projects')">+ Proyek</button>
+        <button class="tool-btn" onclick="editContact()">✉ Kontak</button>
+        <button class="tool-btn" onclick="changePIN()">♙ Ganti PIN</button>
+        <button class="tool-btn" onclick="exportData()">↓ Backup</button>
+        <button class="tool-btn" onclick="document.getElementById('importFile').click()">↑ Import</button>
+        <button class="tool-btn" onclick="logout()">Keluar</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
+    </div>
+
+</div>
+</div>
 
 <!-- HERO -->
 
@@ -433,34 +721,27 @@ footer {
 <div class="hero-content">
 
     <div class="hero-text">
-        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+        <div class="eyebrow">PERSONAL PORTFOLIO & CURRICULUM VITAE</div>
 
-        <h1>Halo, Saya <span>Nama Kamu</span></h1>
+        <h1>Halo, Saya<br><span id="name">Nama Kamu</span></h1>
 
-        <p>
-            Saya adalah individu yang memiliki ketertarikan
-            pada teknologi, bisnis digital, pengembangan aplikasi,
-            dan dunia kreativitas. Saya senang mempelajari hal baru
-            serta mengembangkan kemampuan untuk masa depan.
-        </p>
+        <h3 id="job">Professional & Digital Enthusiast</h3>
+
+        <p class="hero-description" id="description"></p>
 
         <div class="buttons">
-            <a href="#contact" class="btn">Hubungi Saya</a>
-            <button class="btn btn-outline" onclick="window.print()">
-                Download CV PDF
-            </button>
+            <a href="#contact" class="btn">Hubungi Saya ↗</a>
+            <button class="btn btn-outline" onclick="window.print()">Download CV ↓</button>
         </div>
     </div>
 
-    <div class="profile-image">
-        <!-- Ganti profile.jpg dengan foto kamu -->
-        <img src="profile.jpg"
-        alt="Foto Profil"
-        onerror="this.style.display='none';document.getElementById('placeholder').style.display='block'">
-
-        <div class="profile-placeholder" id="placeholder">
-            FOTO<br>PROFIL
+    <div class="profile-wrap">
+        <div class="profile" onclick="uploadPhoto()">
+            <img id="photo" hidden alt="Foto profil">
+            <div class="profile-placeholder" id="photoPlaceholder">YOUR PHOTO</div>
         </div>
+        <div class="profile-caption">PROFILE / PERSONAL IDENTITY</div>
+        <input type="file" id="photoInput" accept="image/*" hidden onchange="savePhoto(event)">
     </div>
 
 </div>
@@ -470,59 +751,31 @@ footer {
 
 <section id="about">
 <div class="container reveal">
-
-    <div class="section-title">
-        <small>INTRODUCTION</small>
-        <h2>Tentang Saya</h2>
-        <p>Mengenal lebih jauh tentang diri saya.</p>
+    <div class="section-heading">
+        <small>01 / INTRODUCTION</small>
+        <h2>About Me.</h2>
+        <p>Mengenal lebih jauh tentang saya.</p>
     </div>
 
-    <div class="about-content">
-        <p>
-            Perkenalkan, nama saya <b>Nama Kamu</b>.
-            Saya merupakan seseorang yang memiliki semangat
-            belajar, beradaptasi, dan berkembang.
-
-            Saya tertarik dengan teknologi digital, pengembangan
-            website, investasi, serta dunia bisnis dan startup.
-
-            Saya percaya bahwa pengalaman, konsistensi, dan
-            kemauan untuk terus belajar merupakan bagian penting
-            dalam membangun masa depan yang lebih baik.
-        </p>
+    <div class="card">
+        <button class="edit-btn" onclick="editProfile()">EDIT</button>
+        <p class="about-text" id="aboutText"></p>
     </div>
-
 </div>
 </section>
 
-<!-- PERSONAL DATA -->
+<!-- PERSONAL -->
 
-<section id="profile">
+<section id="personal">
 <div class="container reveal">
-
-    <div class="section-title">
-        <small>PERSONAL INFORMATION</small>
-        <h2>Informasi Pribadi</h2>
+    <div class="section-heading">
+        <small>02 / PERSONAL INFORMATION</small>
+        <h2>Personal Profile.</h2>
     </div>
 
-    <div class="grid">
-
-        <div class="card">
-            <h3>Identitas</h3>
-            <p>Nama: Nama Lengkap</p>
-            <p>Tempat, Tanggal Lahir: Isi di sini</p>
-            <p>Alamat: Isi di sini</p>
-            <p>Email: emailkamu@gmail.com</p>
-        </div>
-
-        <div class="card">
-            <h3>Informasi Tambahan</h3>
-            <p>Kewarganegaraan: Indonesia</p>
-            <p>Status: Isi di sini</p>
-            <p>Bahasa: Indonesia</p>
-            <p>Domisili: Kota Kamu</p>
-        </div>
-
+    <div class="card">
+        <button class="edit-btn" onclick="editProfile()">EDIT</button>
+        <div id="personalInfo"></div>
     </div>
 </div>
 </section>
@@ -531,28 +784,11 @@ footer {
 
 <section id="education">
 <div class="container reveal">
-
-    <div class="section-title">
-        <small>MY BACKGROUND</small>
-        <h2>Riwayat Pendidikan</h2>
-        <p>Perjalanan pendidikan saya.</p>
+    <div class="section-heading">
+        <small>03 / ACADEMIC BACKGROUND</small>
+        <h2>Education.</h2>
     </div>
-
-    <div class="grid">
-
-        <div class="card">
-            <div class="date">TAHUN - TAHUN</div>
-            <h3>Nama Sekolah</h3>
-            <p>Jenjang pendidikan terakhir.</p>
-        </div>
-
-        <div class="card">
-            <div class="date">TAHUN - TAHUN</div>
-            <h3>Nama Sekolah Sebelumnya</h3>
-            <p>Riwayat pendidikan sebelumnya.</p>
-        </div>
-
-    </div>
+    <div class="grid" id="educationList"></div>
 </div>
 </section>
 
@@ -560,34 +796,11 @@ footer {
 
 <section id="experience">
 <div class="container reveal">
-
-    <div class="section-title">
-        <small>MY JOURNEY</small>
-        <h2>Pengalaman</h2>
-        <p>Pengalaman kerja dan kegiatan yang pernah dilakukan.</p>
+    <div class="section-heading">
+        <small>04 / PROFESSIONAL JOURNEY</small>
+        <h2>Experience.</h2>
     </div>
-
-    <div class="grid">
-
-        <div class="card">
-            <div class="date">TAHUN - SEKARANG</div>
-            <h3>Pengalaman Kerja</h3>
-            <p>
-                Tuliskan nama perusahaan, posisi,
-                tanggung jawab, dan pengalaman kerja.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="date">TAHUN</div>
-            <h3>Pengalaman Lainnya</h3>
-            <p>
-                Tuliskan pengalaman organisasi,
-                kegiatan, atau pencapaian.
-            </p>
-        </div>
-
-    </div>
+    <div class="grid" id="experienceList"></div>
 </div>
 </section>
 
@@ -595,27 +808,11 @@ footer {
 
 <section id="skills">
 <div class="container reveal">
-
-    <div class="section-title">
-        <small>WHAT I CAN DO</small>
-        <h2>Keahlian Saya</h2>
-        <p>Kemampuan dan bidang yang sedang saya kembangkan.</p>
+    <div class="section-heading">
+        <small>05 / EXPERTISE</small>
+        <h2>Skills & Abilities.</h2>
     </div>
-
-    <div class="skills">
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">JavaScript</div>
-        <div class="skill">GitHub</div>
-        <div class="skill">Web Development</div>
-        <div class="skill">UI/UX Design</div>
-        <div class="skill">Digital Technology</div>
-        <div class="skill">Problem Solving</div>
-        <div class="skill">Communication</div>
-        <div class="skill">Teamwork</div>
-        <div class="skill">Creative Thinking</div>
-    </div>
-
+    <div class="skills" id="skillsList"></div>
 </div>
 </section>
 
@@ -623,48 +820,11 @@ footer {
 
 <section id="projects">
 <div class="container reveal">
-
-    <div class="section-title">
-        <small>MY WORK</small>
-        <h2>Proyek Saya</h2>
-        <p>Beberapa proyek yang sedang dan telah dikembangkan.</p>
+    <div class="section-heading">
+        <small>06 / SELECTED WORK</small>
+        <h2>Featured Projects.</h2>
     </div>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>FinoraTech Keuangan</h3>
-            <p>
-                Proyek aplikasi pencatatan dan pengelolaan
-                keuangan pribadi berbasis digital.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Catatan Pro</h3>
-            <p>
-                Aplikasi pencatatan digital dengan
-                konsep modern dan produktivitas.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>ShiftKu</h3>
-            <p>
-                Sistem pengelolaan jadwal kerja
-                dan pembagian shift.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Finora Learn</h3>
-            <p>
-                Konsep platform pembelajaran teknologi
-                dan pengembangan digital.
-            </p>
-        </div>
-
-    </div>
+    <div class="grid" id="projectsList"></div>
 </div>
 </section>
 
@@ -672,78 +832,827 @@ footer {
 
 <section id="contact">
 <div class="container reveal">
-
     <div class="contact-box">
-        <div class="section-title">
-            <small>GET IN TOUCH</small>
-            <h2>Mari Terhubung</h2>
-        </div>
-
-        <p>
-            Terbuka untuk peluang kerja sama,
-            pengalaman baru, dan pengembangan profesional.
-        </p>
-
-        <div class="contact-list">
-
-            <a class="contact-item"
-            href="mailto:emailkamu@gmail.com">
-                Email
-            </a>
-
-            <a class="contact-item"
-            href="https://github.com/username"
-            target="_blank">
-                GitHub
-            </a>
-
-            <a class="contact-item"
-            href="https://www.linkedin.com/"
-            target="_blank">
-                LinkedIn
-            </a>
-
-            <a class="contact-item"
-            href="https://wa.me/628xxxxxxxxxx"
-            target="_blank">
-                WhatsApp
-            </a>
-
-        </div>
+        <div class="eyebrow">07 / GET IN TOUCH</div>
+        <h2>Let's Connect.</h2>
+        <p id="contactDescription"></p>
+        <div class="contact-links" id="contactLinks"></div>
+        <button class="edit-btn" onclick="editContact()">EDIT</button>
     </div>
-
 </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
-    <p>© <span id="year"></span> Nama Kamu. All Rights Reserved.</p>
-    <p>Designed with passion and creativity.</p>
+    © <span id="year"></span> <span id="footerName">Nama Kamu</span> — All Rights Reserved.
 </footer>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+<div class="modal-content">
+    <h3 id="modalTitle">Edit Information</h3>
+    <div id="modalFields"></div>
+
+    <div class="modal-actions">
+        <button class="btn" onclick="saveModal()">Simpan</button>
+        <button class="tool-btn" onclick="closeModal()">Batal</button>
+    </div>
+</div>
+</div>
 
 <script>
 
-// TAHUN OTOMATIS
+/* =================================
+   DATABASE & PIN
+================================= */
+
+const DEFAULT_DATA = {
+    profile:{
+        name:"Nama Kamu",
+        job:"Professional & Digital Enthusiast",
+        description:"Saya memiliki ketertarikan pada teknologi, kreativitas, bisnis digital, dan pengembangan diri.",
+        about:"Tuliskan cerita dan perjalanan hidup kamu di sini.",
+        birth:"",
+        address:"",
+        email:"",
+        phone:"",
+        status:"",
+        nationality:"Indonesia"
+    },
+
+    photo:"",
+    education:[],
+    experience:[],
+
+    skills:[
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub",
+        "Web Development",
+        "Communication"
+    ],
+
+    projects:[
+        {
+            title:"FinoraTech Keuangan",
+            description:"Aplikasi pengelolaan keuangan digital."
+        },
+        {
+            title:"Catatan Pro",
+            description:"Aplikasi pencatatan digital."
+        },
+        {
+            title:"ShiftKu",
+            description:"Sistem manajemen jadwal kerja."
+        }
+    ],
+
+    contact:{
+        email:"",
+        whatsapp:"",
+        github:"",
+        linkedin:"",
+        description:"Terbuka untuk peluang kerja sama, pengalaman, dan kolaborasi."
+    }
+};
+
+const STORAGE_KEY = "premiumPortfolioV3";
+const PIN_KEY = "premiumPortfolioPIN";
+
+let data = loadData();
+let isAdmin = false;
+let editTarget = null;
+
+function loadData() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if(!saved) return structuredClone(DEFAULT_DATA);
+
+        const parsed = JSON.parse(saved);
+
+        return {
+            ...DEFAULT_DATA,
+            ...parsed,
+            profile:{...DEFAULT_DATA.profile,...parsed.profile},
+            contact:{...DEFAULT_DATA.contact,...parsed.contact}
+        };
+    } catch(e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+}
+
+function saveData() {
+    try {
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+        return true;
+    } catch(e) {
+        alert("Penyimpanan penuh. Kurangi ukuran foto atau buat backup.");
+        return false;
+    }
+}
+
+/* =================================
+   SECURITY / PIN SETUP
+================================= */
+
+async function hashPIN(pin) {
+    if(!window.crypto || !crypto.subtle) {
+        throw new Error("Browser tidak mendukung keamanan PIN.");
+    }
+
+    const encoded = new TextEncoder().encode(pin);
+    const hash = await crypto.subtle.digest("SHA-256",encoded);
+
+    return Array.from(new Uint8Array(hash))
+        .map(b=>b.toString(16).padStart(2,"0"))
+        .join("");
+}
+
+async function setupPIN() {
+    if(localStorage.getItem(PIN_KEY)) return true;
+
+    alert("Selamat datang! Buat PIN Admin pribadi terlebih dahulu.");
+
+    while(true) {
+        const pin = prompt("Buat PIN Admin baru (minimal 6 karakter):");
+
+        if(pin === null) {
+            alert("PIN belum dibuat. Fitur Admin belum dapat digunakan.");
+            return false;
+        }
+
+        if(pin.length < 6) {
+            alert("PIN minimal 6 karakter.");
+            continue;
+        }
+
+        const confirmPIN = prompt("Masukkan kembali PIN baru:");
+
+        if(pin !== confirmPIN) {
+            alert("PIN tidak cocok. Silakan ulangi.");
+            continue;
+        }
+
+        try {
+            localStorage.setItem(PIN_KEY,await hashPIN(pin));
+            alert("PIN berhasil dibuat!");
+            return true;
+        } catch(e) {
+            alert(e.message);
+            return false;
+        }
+    }
+}
+
+async function adminLogin() {
+    if(isAdmin) {
+        logout();
+        return;
+    }
+
+    const ready = await setupPIN();
+    if(!ready) return;
+
+    const pin = prompt("Masukkan PIN Admin:");
+
+    if(pin === null) return;
+
+    try {
+        const hash = await hashPIN(pin);
+        const savedPIN = localStorage.getItem(PIN_KEY);
+
+        if(hash === savedPIN) {
+            isAdmin = true;
+            document.body.classList.add("admin");
+
+            document.getElementById("adminPanel")
+                .classList.add("active");
+
+            render();
+
+            alert("Login Admin berhasil.");
+        } else {
+            alert("PIN salah. Akses ditolak.");
+        }
+    } catch(e) {
+        alert("Gagal memeriksa PIN.");
+    }
+}
+
+async function changePIN() {
+    if(!isAdmin) return;
+
+    const oldPIN = prompt("Masukkan PIN lama:");
+
+    if(oldPIN === null) return;
+
+    try {
+        const oldHash = await hashPIN(oldPIN);
+
+        if(oldHash !== localStorage.getItem(PIN_KEY)) {
+            alert("PIN lama salah.");
+            return;
+        }
+
+        const newPIN = prompt("Masukkan PIN baru minimal 6 karakter:");
+
+        if(newPIN === null) return;
+
+        if(newPIN.length < 6) {
+            alert("PIN baru minimal 6 karakter.");
+            return;
+        }
+
+        const confirmPIN = prompt("Konfirmasi PIN baru:");
+
+        if(newPIN !== confirmPIN) {
+            alert("Konfirmasi PIN tidak cocok.");
+            return;
+        }
+
+        if(newPIN === oldPIN) {
+            alert("Gunakan PIN yang berbeda dari PIN lama.");
+            return;
+        }
+
+        const newHash = await hashPIN(newPIN);
+
+        localStorage.setItem(PIN_KEY,newHash);
+
+        alert("PIN berhasil diganti. Gunakan PIN baru untuk login berikutnya.");
+
+    } catch(e) {
+        alert("Gagal mengganti PIN.");
+    }
+}
+
+function logout() {
+    isAdmin = false;
+
+    document.body.classList.remove("admin");
+
+    document.getElementById("adminPanel")
+        .classList.remove("active");
+
+    render();
+}
+
+/* =================================
+   HTML SAFETY
+================================= */
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+
+function safeUrl(value) {
+    try {
+        const u = new URL(value);
+
+        if(!["https:","http:"].includes(u.protocol)) return "#";
+
+        return esc(u.href);
+    } catch(e) {
+        return "#";
+    }
+}
+
+/* =================================
+   RENDER
+================================= */
+
+function render() {
+
+    const p = data.profile;
+
+    document.getElementById("name").textContent = p.name;
+    document.getElementById("job").textContent = p.job;
+    document.getElementById("description").textContent = p.description;
+    document.getElementById("aboutText").textContent = p.about;
+    document.getElementById("footerName").textContent = p.name;
+
+    document.getElementById("personalInfo").innerHTML = `
+        <p>Nama: ${esc(p.name)}</p>
+        <p>Tempat, tanggal lahir: ${esc(p.birth)}</p>
+        <p>Alamat: ${esc(p.address)}</p>
+        <p>Email: ${esc(p.email)}</p>
+        <p>Telepon: ${esc(p.phone)}</p>
+        <p>Status: ${esc(p.status)}</p>
+        <p>Kewarganegaraan: ${esc(p.nationality)}</p>
+    `;
+
+    const photo = document.getElementById("photo");
+    const placeholder = document.getElementById("photoPlaceholder");
+
+    if(data.photo) {
+        photo.src = data.photo;
+        photo.hidden = false;
+        placeholder.style.display = "none";
+    } else {
+        photo.hidden = true;
+        placeholder.style.display = "block";
+    }
+
+    renderItems("education","educationList");
+    renderItems("experience","experienceList");
+    renderSkills();
+    renderProjects();
+    renderContacts();
+}
+
+function renderItems(type,id) {
+    const element = document.getElementById(id);
+
+    if(!data[type].length) {
+        element.innerHTML = `
+            <div class="card">
+                <p>Belum ada data. Tambahkan melalui Control Center.</p>
+            </div>
+        `;
+        return;
+    }
+
+    element.innerHTML = data[type].map((item,i)=>`
+        <div class="card">
+            ${isAdmin ? `<button class="edit-btn" onclick="editItem('${type}',${i})">EDIT</button>`:""}
+            <div class="card-date">${esc(item.date)}</div>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.description)}</p>
+        </div>
+    `).join("");
+}
+
+function renderSkills() {
+    document.getElementById("skillsList").innerHTML =
+        data.skills.map((skill,i)=>`
+            <div class="skill">
+                ${esc(skill)}
+                ${isAdmin ? `<button onclick="deleteSkill(${i})" style="background:none;border:0;color:#ff7777;margin-left:8px">×</button>`:""}
+            </div>
+        `).join("");
+}
+
+function renderProjects() {
+    document.getElementById("projectsList").innerHTML =
+        data.projects.map((item,i)=>`
+            <div class="card">
+                ${isAdmin ? `<button class="edit-btn" onclick="editItem('projects',${i})">EDIT</button>`:""}
+                <h3>${esc(item.title)}</h3>
+                <p>${esc(item.description)}</p>
+            </div>
+        `).join("");
+}
+
+function renderContacts() {
+    const c = data.contact;
+
+    document.getElementById("contactDescription").textContent = c.description;
+
+    let links = [];
+
+    if(c.email) {
+        links.push(`<a href="mailto:${esc(c.email)}">Email ↗</a>`);
+    }
+
+    if(c.whatsapp) {
+        const phone = c.whatsapp.replace(/\D/g,"");
+
+        links.push(`<a href="https://wa.me/${esc(phone)}" target="_blank" rel="noopener">WhatsApp ↗</a>`);
+    }
+
+    if(c.github) {
+        links.push(`<a href="${safeUrl(c.github)}" target="_blank" rel="noopener">GitHub ↗</a>`);
+    }
+
+    if(c.linkedin) {
+        links.push(`<a href="${safeUrl(c.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`);
+    }
+
+    document.getElementById("contactLinks").innerHTML = links.join("");
+}
+
+/* =================================
+   MODAL
+================================= */
+
+function openModal(title,fields) {
+    document.getElementById("modalTitle").textContent = title;
+
+    document.getElementById("modalFields").innerHTML =
+        fields.map(([key,label,value,type])=>`
+            <div class="form-group">
+                <label>${esc(label)}</label>
+
+                ${type === "textarea"
+                    ? `<textarea id="field_${key}">${esc(value)}</textarea>`
+                    : `<input id="field_${key}" value="${esc(value)}">`
+                }
+            </div>
+        `).join("");
+
+    document.getElementById("modal").classList.add("active");
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("active");
+
+    document.querySelectorAll(".modal-actions .danger")
+        .forEach(b=>b.remove());
+
+    editTarget = null;
+}
+
+/* =================================
+   PROFILE EDIT
+================================= */
+
+function editProfile() {
+    if(!isAdmin) return;
+
+    editTarget = {type:"profile"};
+
+    const p = data.profile;
+
+    openModal("Edit Personal Profile",[
+        ["name","Nama Lengkap",p.name],
+        ["job","Profesi",p.job],
+        ["description","Deskripsi",p.description,"textarea"],
+        ["about","Tentang Saya",p.about,"textarea"],
+        ["birth","Tempat, Tanggal Lahir",p.birth],
+        ["address","Alamat",p.address],
+        ["email","Email",p.email],
+        ["phone","Telepon",p.phone],
+        ["status","Status",p.status],
+        ["nationality","Kewarganegaraan",p.nationality]
+    ]);
+}
+
+/* =================================
+   CONTACT EDIT
+================================= */
+
+function editContact() {
+    if(!isAdmin) return;
+
+    editTarget = {type:"contact"};
+
+    const c = data.contact;
+
+    openModal("Edit Contact",[
+        ["email","Email",c.email],
+        ["whatsapp","WhatsApp (gunakan kode negara)",c.whatsapp],
+        ["github","URL GitHub",c.github],
+        ["linkedin","URL LinkedIn",c.linkedin],
+        ["description","Deskripsi",c.description,"textarea"]
+    ]);
+}
+
+/* =================================
+   ADD / EDIT ITEMS
+================================= */
+
+function addItem(type) {
+    if(!isAdmin) return;
+
+    if(type === "skills") {
+        editTarget = {type:"skill"};
+
+        openModal("Tambah Keahlian",[
+            ["skill","Nama Keahlian",""]
+        ]);
+
+        return;
+    }
+
+    editTarget = {type,index:null};
+
+    const fields = type === "projects"
+        ? [
+            ["title","Nama Proyek",""],
+            ["description","Deskripsi","", "textarea"]
+        ]
+        : [
+            ["title","Nama Sekolah / Posisi",""],
+            ["date","Periode",""],
+            ["description","Deskripsi","", "textarea"]
+        ];
+
+    openModal("Tambah Data",fields);
+}
+
+function editItem(type,index) {
+    if(!isAdmin) return;
+
+    const item = data[type][index];
+
+    editTarget = {type,index};
+
+    const fields = type === "projects"
+        ? [
+            ["title","Nama Proyek",item.title],
+            ["description","Deskripsi",item.description,"textarea"]
+        ]
+        : [
+            ["title","Nama Sekolah / Posisi",item.title],
+            ["date","Periode",item.date],
+            ["description","Deskripsi",item.description,"textarea"]
+        ];
+
+    openModal("Edit Data",fields);
+
+    const del = document.createElement("button");
+
+    del.className = "danger";
+    del.textContent = "Hapus";
+
+    del.onclick = ()=>{
+        if(confirm("Hapus data ini?")) {
+            data[type].splice(index,1);
+            saveData();
+            closeModal();
+            render();
+        }
+    };
+
+    document.querySelector(".modal-actions").appendChild(del);
+}
+
+/* =================================
+   SAVE MODAL
+================================= */
+
+function saveModal() {
+    if(!editTarget) return;
+
+    const type = editTarget.type;
+
+    if(type === "profile" || type === "contact") {
+
+        const target = data[type];
+
+        document.querySelectorAll("#modalFields input,#modalFields textarea")
+        .forEach(el=>{
+            const key = el.id.replace("field_","");
+            target[key] = el.value.trim();
+        });
+
+    } else if(type === "skill") {
+
+        const value = document.getElementById("field_skill").value.trim();
+
+        if(!value) return alert("Nama keahlian wajib diisi.");
+
+        data.skills.push(value);
+
+    } else {
+
+        const item = {};
+
+        document.querySelectorAll("#modalFields input,#modalFields textarea")
+        .forEach(el=>{
+            item[el.id.replace("field_","")] = el.value.trim();
+        });
+
+        if(!item.title) return alert("Judul wajib diisi.");
+
+        if(editTarget.index === null) {
+            data[type].push(item);
+        } else {
+            data[type][editTarget.index] = item;
+        }
+    }
+
+    if(saveData()) {
+        closeModal();
+        render();
+    }
+}
+
+/* =================================
+   PHOTO
+================================= */
+
+function uploadPhoto() {
+    if(!isAdmin) return alert("Login Admin terlebih dahulu.");
+
+    document.getElementById("photoInput").click();
+}
+
+function savePhoto(event) {
+    if(!isAdmin) return;
+
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")) {
+        alert("File harus berupa gambar.");
+        return;
+    }
+
+    if(file.size > 5*1024*1024) {
+        alert("Ukuran foto maksimal 5 MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = e=> {
+        const img = new Image();
+
+        img.onload = ()=> {
+            const canvas = document.createElement("canvas");
+
+            const max = 700;
+
+            let w = img.width;
+            let h = img.height;
+
+            if(w > h && w > max) {
+                h = h * max / w;
+                w = max;
+            } else if(h > max) {
+                w = w * max / h;
+                h = max;
+            }
+
+            canvas.width = w;
+            canvas.height = h;
+
+            canvas.getContext("2d").drawImage(img,0,0,w,h);
+
+            data.photo = canvas.toDataURL("image/jpeg",.78);
+
+            if(saveData()) render();
+        };
+
+        img.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+}
+
+/* =================================
+   DELETE SKILL
+================================= */
+
+function deleteSkill(index) {
+    if(!isAdmin) return;
+
+    if(confirm("Hapus keahlian ini?")) {
+        data.skills.splice(index,1);
+        saveData();
+        render();
+    }
+}
+
+/* =================================
+   BACKUP & RESTORE
+================================= */
+
+function exportData() {
+    if(!isAdmin) return;
+
+    const backup = {
+        version:3,
+        data,
+        exportedAt:new Date().toISOString()
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(backup,null,2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "portfolio-backup.json";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+    if(!isAdmin) return;
+
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = e=> {
+        try {
+            const imported = JSON.parse(e.target.result);
+
+            const incoming = imported.data || imported;
+
+            if(!incoming.profile ||
+               !incoming.contact ||
+               !Array.isArray(incoming.education) ||
+               !Array.isArray(incoming.experience) ||
+               !Array.isArray(incoming.skills) ||
+               !Array.isArray(incoming.projects)) {
+                throw new Error("Invalid backup");
+            }
+
+            if(confirm("Import akan mengganti data profil saat ini. Lanjutkan?")) {
+
+                data = {
+                    ...DEFAULT_DATA,
+                    ...incoming,
+                    profile:{...DEFAULT_DATA.profile,...incoming.profile},
+                    contact:{...DEFAULT_DATA.contact,...incoming.contact}
+                };
+
+                if(saveData()) {
+                    render();
+                    alert("Backup berhasil dipulihkan.");
+                }
+            }
+
+        } catch(err) {
+            alert("File backup tidak valid.");
+        }
+
+        event.target.value = "";
+    };
+
+    reader.readAsText(file);
+}
+
+/* =================================
+   THEME
+================================= */
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "portfolioTheme",
+        document.body.classList.contains("light") ? "light" : "dark"
+    );
+}
+
+if(localStorage.getItem("portfolioTheme") === "light") {
+    document.body.classList.add("light");
+}
+
+/* =================================
+   RESET
+================================= */
+
+async function resetData() {
+    if(!isAdmin) return;
+
+    if(!confirm("Reset akan menghapus seluruh data profil lokal. Lanjutkan?")) return;
+
+    if(!confirm("Konfirmasi sekali lagi?")) return;
+
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(PIN_KEY);
+
+    data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+    logout();
+
+    alert("Data dan PIN lokal telah direset. Buat PIN baru saat login Admin berikutnya.");
+
+    render();
+}
+
+/* =================================
+   INITIALIZE
+================================= */
+
 document.getElementById("year").textContent =
 new Date().getFullYear();
 
-// SCROLL ANIMATION
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+render();
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
         if(entry.isIntersecting) {
-            entry.target.classList.add("active");
+            entry.target.classList.add("visible");
         }
     });
-}, {
-    threshold: 0.1
-});
+},{threshold:.1});
 
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
+document.querySelectorAll(".reveal").forEach(el=>{
+    observer.observe(el);
 });
 
 </script>
-
 </body>
 </html>
