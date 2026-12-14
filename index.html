@@ -28,7 +28,7 @@
 
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & THEME PALETTES (4 THEMES)
+       DESIGN TOKENS & 4 THEME PALETTES
        ========================================================================== */
     :root,
     html[data-theme="obsidian"] {
@@ -135,7 +135,7 @@
       pointer-events: none;
     }
 
-    /* Layered Editorial Surfaces (Zero Backdrop Blur for Smooth 120Hz) */
+    /* Layered Editorial Surfaces */
     .surface-card {
       background-color: var(--surface-1);
       border: 1px solid var(--border);
@@ -167,7 +167,7 @@
       will-change: transform, width;
     }
 
-    /* Hide Horizontal Scrollbar on Mobile Category Tabs */
+    /* Hide Horizontal Scrollbar */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -228,15 +228,15 @@
 </head>
 <body>
 
-  <!-- 120Hz Starfield & Kinetic Background Canvas -->
+  <!-- 120Hz Starfield & Cosmic Background Canvas -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Top Pill Navbar (Centered Navigation + Right Settings Button) -->
-  <header class="fixed top-3 sm:top-4 inset-x-0 z-40 px-2.5 sm:px-5 pointer-events-none">
-    <div class="max-w-5xl mx-auto relative flex items-center justify-center min-h-[2.5rem] pr-11 sm:pr-0">
+  <!-- Floating Top Pill Navbar (Clean Mobile-First Fit) -->
+  <header class="fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-5 pointer-events-none">
+    <div class="max-w-5xl mx-auto flex items-center justify-between sm:justify-center relative gap-2">
       <!-- Sliding Navigation Links -->
       <nav id="top-nav-bar" aria-label="Navigasi Utama"
-        class="pointer-events-auto surface-card relative flex items-center p-1 rounded-full overflow-x-auto no-scrollbar max-w-full">
+        class="pointer-events-auto surface-card relative flex items-center p-1 rounded-full overflow-x-auto no-scrollbar">
         <div id="nav-pill" class="pill-indicator opacity-0"></div>
         <a href="#home" data-nav="home" class="nav-link relative z-10 px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors">Home</a>
         <a href="#about" data-nav="about" class="nav-link relative z-10 px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors">About</a>
@@ -246,7 +246,7 @@
 
       <!-- Settings Gear Button -->
       <button id="open-settings-btn" type="button" aria-label="Buka Pengaturan"
-        class="pointer-events-auto surface-card absolute right-0 w-10 h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer hover:opacity-90"
+        class="pointer-events-auto surface-card sm:absolute sm:right-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer hover:opacity-90"
         style="color: var(--text-main);">
         <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
@@ -287,7 +287,7 @@
             Merancang antarmuka web modern yang presisi, interaktif, dan ringan di berbagai perangkat. Mengubah ide kompleks menjadi produk digital yang tajam secara visual maupun teknis.
           </p>
 
-          <!-- Primary CTA Buttons -->
+          <!-- Primary CTA Buttons (Email Only — Zero WhatsApp) -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#portfolio"
               class="ag-item inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-transform active:scale-95"
@@ -299,16 +299,17 @@
               </svg>
             </a>
 
-            <a id="hero-wa-btn" href="https://wa.me/6281558144640" target="_blank" rel="noopener noreferrer"
+            <a href="#contact"
               class="ag-item surface-card surface-interactive inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm">
               <svg class="w-4 h-4" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
               <span>Hubungi Saya</span>
             </a>
           </div>
 
-          <!-- Quick Contact Copy Pills (Email & WhatsApp Only) -->
+          <!-- Quick Email Copy Pill -->
           <div class="flex flex-wrap items-center gap-2.5 pt-2">
             <button id="copy-email-pill" type="button"
               class="ag-item surface-card surface-interactive px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-mono-tech cursor-pointer">
@@ -317,14 +318,6 @@
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
               <span id="hero-email-text">bamiriachmadp@gmail.com</span>
-            </button>
-
-            <button id="copy-wa-pill" type="button"
-              class="ag-item surface-card surface-interactive px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-mono-tech cursor-pointer">
-              <svg class="w-3.5 h-3.5 shrink-0" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <span id="hero-wa-text">081558144640</span>
             </button>
           </div>
         </div>
@@ -351,31 +344,16 @@
                 <img id="card-photo" alt="Bamiri Achmad" class="hidden w-full h-full object-cover" />
                 <div id="card-photo-fallback" class="flex w-full h-full flex-col items-center justify-center font-display font-bold text-3xl tracking-tight" style="background-color: var(--surface-2); color: var(--accent);">
                   <span id="fallback-initials">BA</span>
-                  <span class="font-mono-tech text-[9px] font-normal mt-1" style="color: var(--text-muted);">NO PHOTO</span>
+                  <span class="font-mono-tech text-[9px] font-normal mt-1" style="color: var(--text-muted);">CREATOR</span>
                 </div>
               </div>
-          <!-- Profile Photo Upload (Direct Embedded Base64 Data URL 400x400) -->
-          <div class="surface-inset rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <label for="vp-photo-file" class="block font-mono-tech text-[10px] uppercase tracking-wider" style="color: var(--accent);">
-                Foto Profil Kartu ID (Upload Langsung Tanpa File Terpisah)
-              </label>
-              <button id="vp-photo-clear" type="button" class="font-mono-tech text-[10px] text-rose-400 hover:underline cursor-pointer">
-                Hapus Foto
-              </button>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 surface-card flex items-center justify-center">
-                <img id="vp-photo-preview" alt="Preview" class="hidden w-full h-full object-cover" />
-                <span id="vp-photo-empty" class="font-mono-tech text-[10px]" style="color: var(--text-muted);">BA</span>
+
+              <!-- Identity Info -->
+              <div class="text-center space-y-1 mb-4">
+                <p class="font-mono-tech text-[10px] uppercase tracking-widest" style="color: var(--text-muted);">DEVELOPER</p>
+                <h2 id="card-name" class="font-display text-lg font-bold tracking-tight uppercase">BAMIRI ACHMAD</h2>
+                <p id="card-subrole" class="text-xs" style="color: var(--text-muted);">Creative Web Developer &amp; UI Engineer</p>
               </div>
-              <input id="vp-photo-file" type="file" accept="image/*"
-                class="flex-1 text-xs file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold cursor-pointer" />
-            </div>
-            <p class="text-[11px] leading-snug" style="color: var(--text-muted);">
-              Otomatis dipotong presisi 400×400 &amp; dikompres menjadi kode gambar tertanam (Base64) sehingga tidak butuh folder assets di GitHub.
-            </p>
-          </div>
 
               <!-- Bottom Barcode Strip -->
               <div class="pt-3 flex items-center justify-between border-t text-[10px] font-mono-tech" style="border-color: var(--border); color: var(--text-muted);">
@@ -411,7 +389,7 @@
           <div class="lg:col-span-7 surface-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 reveal-item">
             <div class="space-y-4">
               <h3 class="font-display text-xl font-bold">Rekayasa Antarmuka &amp; Produk Web Mandiri</h3>
-              <p id="about-narrative" class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-muted);">
+              <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-muted);">
                 Saya berfokus membangun aplikasi web yang menggabungkan struktur kode yang rapi, kecepatan eksekusi tinggi di perangkat mobile, dan detail interaksi yang terasa alami. Setiap proyek dirancang agar ringan diakses kapan saja tanpa kerumitan.
               </p>
             </div>
@@ -509,7 +487,7 @@
     </section>
 
     <!-- ======================================================================
-         4. CONTACT & VISITOR GUESTBOOK SECTION
+         4. CONTACT & VISITOR GUESTBOOK SECTION (EMAIL ONLY)
          ====================================================================== -->
     <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-5xl mx-auto">
@@ -519,11 +497,11 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Left Card: Direct WhatsApp & Email Message Form -->
+          <!-- Left Card: Direct Email Message Form -->
           <div class="lg:col-span-6 surface-card rounded-3xl p-6 sm:p-8 reveal-item">
-            <h3 class="font-display text-xl font-bold mb-1">Kirim Pesan Langsung</h3>
+            <h3 class="font-display text-xl font-bold mb-1">Kirim Pesan Email</h3>
             <p class="text-xs sm:text-sm mb-5" style="color: var(--text-muted);">
-              Pesan Anda akan diformat otomatis dan dikirim langsung melalui WhatsApp atau Email.
+              Pesan Anda akan disiapkan otomatis untuk dikirim ke <span id="contact-email-label" class="font-mono-tech" style="color: var(--accent);">bamiriachmadp@gmail.com</span>.
             </p>
 
             <form id="direct-contact-form" class="space-y-4">
@@ -549,14 +527,14 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                <button type="submit" data-channel="whatsapp"
+                <button type="submit"
                   class="px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-transform active:scale-95"
                   style="background-color: var(--accent); color: var(--accent-contrast);">
-                  <span>Kirim via WhatsApp</span>
-                </button>
-                <button type="button" id="send-email-btn"
-                  class="surface-inset surface-interactive px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
                   <span>Kirim via Email</span>
+                </button>
+                <button type="button" id="contact-copy-email-btn"
+                  class="surface-inset surface-interactive px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Salin Alamat Email</span>
                 </button>
               </div>
             </form>
@@ -601,7 +579,7 @@
 
   </main>
 
-  <!-- Clean Footer (Zero GitHub Mentions) -->
+  <!-- Clean Footer -->
   <footer class="relative z-10 border-t py-8 px-4 text-center" style="border-color: var(--border);">
     <p id="footer-secret-trigger" class="font-mono-tech text-xs select-none cursor-default" style="color: var(--text-muted);">
       © 2026 <span id="footer-name">Bamiri Achmad</span> • All Rights Reserved
@@ -661,11 +639,11 @@
   </div>
 
   <!-- ========================================================================
-       SETTINGS MODAL (THEMES, BACKGROUND ANIMATION, ANTIGRAVITY & VAULT LOCK)
+       SETTINGS MODAL (THEMES, STARFIELD MODE, ANTIGRAVITY & VAULT LOCK)
        ======================================================================== -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div id="st-backdrop" class="fixed inset-0 bg-black/75"></div>
-    <div class="surface-card relative z-10 w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-5">
+    <div class="surface-card relative z-10 w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 space-y-5">
       <div class="flex items-center justify-between">
         <div>
           <p class="font-mono-tech text-[10px] uppercase tracking-widest" style="color: var(--accent);">PREFERENCES</p>
@@ -683,24 +661,24 @@
         <div class="grid grid-cols-2 gap-2">
           <button type="button" class="theme-opt surface-inset p-2.5 rounded-xl text-left text-xs font-semibold flex items-center gap-2 cursor-pointer" data-theme-val="obsidian">
             <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:#38bdf8; border:2px solid #07090e;"></span>
-            <span>Obsidian Nocturne</span>
+            <span class="truncate">Obsidian Nocturne</span>
           </button>
           <button type="button" class="theme-opt surface-inset p-2.5 rounded-xl text-left text-xs font-semibold flex items-center gap-2 cursor-pointer" data-theme-val="alabaster">
             <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:#0284c7; border:2px solid #ffffff;"></span>
-            <span>Alabaster Daylight</span>
+            <span class="truncate">Alabaster Daylight</span>
           </button>
           <button type="button" class="theme-opt surface-inset p-2.5 rounded-xl text-left text-xs font-semibold flex items-center gap-2 cursor-pointer" data-theme-val="cobalt">
             <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:#60a5fa; border:2px solid #040b1a;"></span>
-            <span>Cobalt Velocity</span>
+            <span class="truncate">Cobalt Velocity</span>
           </button>
           <button type="button" class="theme-opt surface-inset p-2.5 rounded-xl text-left text-xs font-semibold flex items-center gap-2 cursor-pointer" data-theme-val="emerald">
             <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:#34d399; border:2px solid #050d0a;"></span>
-            <span>Emerald Sovereign</span>
+            <span class="truncate">Emerald Sovereign</span>
           </button>
         </div>
       </div>
 
-      <!-- 3 Background Animation Presets -->
+      <!-- 3 Starfield Animation Modes -->
       <div class="space-y-2">
         <p class="font-mono-tech text-[11px]" style="color: var(--text-muted);">Animasi Latar Belakang</p>
         <div class="grid grid-cols-1 gap-2">
@@ -734,11 +712,11 @@
 
       <!-- Bottom Row with Discreet Owner Vault Lock Icon -->
       <div class="flex items-center justify-between pt-1">
-        <span class="font-mono-tech text-[10px]" style="color: var(--text-muted);">120Hz Adaptive Canvas</span>
+        <span class="font-mono-tech text-[10px]" style="color: var(--text-muted);">Adaptive Starfield Engine</span>
         <button id="open-vault-lock-btn" type="button" title="Brankas Pemilik" aria-label="Buka Brankas Pemilik"
-          class="w-7 h-7 rounded-lg flex items-center justify-center opacity-45 hover:opacity-100 transition-opacity cursor-pointer"
+          class="w-8 h-8 rounded-lg flex items-center justify-center opacity-55 hover:opacity-100 transition-opacity cursor-pointer"
           style="color: var(--text-muted);">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
@@ -764,7 +742,7 @@
         </button>
       </div>
 
-      <!-- STEP 1: Setup Custom PIN (First Time Only) -->
+      <!-- STEP 1: Setup Custom PIN (First Time Only — Zero Hardcoded Default PIN) -->
       <div id="vault-setup-view" class="hidden space-y-4">
         <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
           Belum ada PIN pemilik di browser ini. Buat <strong>Sandi / PIN versi Anda sendiri</strong> (minimal 4 karakter). Sandi dienkripsi dengan SHA-256 dan tidak pernah disimpan sebagai teks biasa.
@@ -800,9 +778,35 @@
 
       <!-- STEP 3: Unlocked Owner Editor -->
       <div id="vault-editor-view" class="hidden space-y-6">
-        <!-- Profile & Contact Editor -->
+        <!-- Profile & Photo Editor -->
         <form id="vault-profile-form" class="space-y-3">
-          <p class="font-mono-tech text-[11px] uppercase tracking-wider" style="color: var(--accent);">Identitas &amp; Kartu ID</p>
+          <p class="font-mono-tech text-[11px] uppercase tracking-wider" style="color: var(--accent);">Identitas &amp; Foto Kartu ID</p>
+
+          <!-- Clean Mobile-Safe Photo Upload Box -->
+          <div class="surface-inset rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-tech text-[10px] uppercase tracking-wider" style="color: var(--accent);">Foto Profil Kartu ID</span>
+              <button id="vp-photo-clear" type="button" class="font-mono-tech text-[10px] text-rose-400 hover:underline cursor-pointer">
+                Hapus Foto
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 surface-card flex items-center justify-center">
+                <img id="vp-photo-preview" alt="Preview" class="hidden w-full h-full object-cover" />
+                <span id="vp-photo-empty" class="font-mono-tech text-[10px]" style="color: var(--text-muted);">BA</span>
+              </div>
+              <label for="vp-photo-file"
+                class="flex-1 min-w-0 py-2 px-3 rounded-xl font-semibold text-xs text-center cursor-pointer truncate"
+                style="background-color: var(--accent); color: var(--accent-contrast);">
+                Pilih Foto dari Galeri / Kamera
+              </label>
+              <input id="vp-photo-file" type="file" accept="image/*" class="hidden" />
+            </div>
+            <p class="text-[11px] leading-snug" style="color: var(--text-muted);">
+              Otomatis dipotong presisi 400×400 &amp; dikompres menjadi data gambar tertanam (Base64) tanpa perlu folder file eksternal.
+            </p>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="sm:col-span-2">
               <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Nama Lengkap</label>
@@ -820,34 +824,14 @@
               <input id="vp-role" type="text" required class="surface-inset w-full px-3 py-2 rounded-xl text-xs" style="color: var(--text-main);" />
             </div>
             <div>
-              <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Sub-peran Kartu ID</label>
-              <input id="vp-subrole" type="text" required class="surface-inset w-full px-3 py-2 rounded-xl text-xs" style="color: var(--text-main);" />
+              <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Email Kontak</label>
+              <input id="vp-email" type="email" required class="surface-inset w-full px-3 py-2 rounded-xl text-xs" style="color: var(--text-main);" />
             </div>
           </div>
 
           <div>
             <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Bio Singkat Hero</label>
             <textarea id="vp-bio" rows="2" required class="surface-inset w-full px-3 py-2 rounded-xl text-xs resize-none" style="color: var(--text-main);"></textarea>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Email</label>
-              <input id="vp-email" type="email" required class="surface-inset w-full px-3 py-2 rounded-xl text-xs" style="color: var(--text-main);" />
-            </div>
-            <div>
-              <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">WhatsApp</label>
-              <input id="vp-wa" type="text" required class="surface-inset w-full px-3 py-2 rounded-xl text-xs" style="color: var(--text-main);" />
-            </div>
-          </div>
-
-          <!-- Profile Photo Upload (Compressed 360x360 JPEG) or URL -->
-          <div class="surface-inset rounded-2xl p-3 space-y-2">
-            <label class="block font-mono-tech text-[10px]" style="color: var(--text-muted);">Foto Kartu ID (Unggah File Otomatis Kompres 360x360 atau URL)</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="vp-photo-file" type="file" accept="image/*" class="text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold cursor-pointer" />
-              <input id="vp-photo-url" type="text" placeholder="assets/profile.jpg" class="surface-card flex-1 px-3 py-1.5 rounded-lg text-xs" style="color: var(--text-main);" />
-            </div>
           </div>
 
           <!-- Counters -->
@@ -903,21 +887,24 @@
           <div id="vault-items-list" class="space-y-1.5 max-h-40 overflow-y-auto pt-1"></div>
         </div>
 
-        <!-- Change PIN & Export DEFAULT_DATA for GitHub Pages -->
+        <!-- Change PIN & Export Full HTML for GitHub Pages -->
         <div class="border-t pt-5 space-y-3" style="border-color: var(--border);">
           <p class="font-mono-tech text-[11px] uppercase tracking-wider" style="color: var(--accent);">Keamanan &amp; Publikasi GitHub Pages</p>
           <form id="change-pin-form" class="flex gap-2">
             <input id="cp-new-pin" type="password" minlength="4" required placeholder="PIN Baru (min. 4 karakter)"
-              class="surface-inset flex-1 px-3 py-2 rounded-xl text-xs" style="color: var(--text-main);" />
+              class="surface-inset flex-1 min-w-0 px-3 py-2 rounded-xl text-xs" style="color: var(--text-main);" />
             <button type="submit" class="surface-inset surface-interactive px-3.5 py-2 rounded-xl font-semibold text-xs shrink-0 cursor-pointer">
               Ubah PIN
+            </button>
+          </form>
+
           <button id="copy-full-html-btn" type="button"
             class="w-full py-3 px-4 rounded-xl font-mono-tech font-semibold text-xs cursor-pointer transition-transform active:scale-95"
             style="background-color: var(--accent); color: var(--accent-contrast);">
             Salin Kode index.html Lengkap (Dengan Foto)
           </button>
           <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
-            Klik tombol di atas setelah mengunggah foto, lalu tempel (paste) seluruh kodenya ke file <strong>index.html</strong> di GitHub Pages agar foto tampil permanen untuk semua pengunjung.
+            Klik tombol di atas setelah mengunggah foto atau mengubah profil, lalu tempel (paste) seluruh kodenya ke file <strong>index.html</strong> di GitHub Pages agar perubahan tampil permanen bagi semua pengunjung.
           </p>
         </div>
       </div>
@@ -934,8 +921,8 @@
     /* ==========================================================================
        1. STORAGE KEYS & SHA-256 HASHER
        ========================================================================== */
-    const DATA_KEY = "bamiri_portfolio_v10";
-    const HASH_KEY = "bamiri_owner_hash_v10";
+    const DATA_KEY = "bamiri_portfolio_clean_v1";
+    const HASH_KEY = "bamiri_owner_hash_clean_v1";
 
     function pureJsSha256(ascii) {
       function rightRotate(value, amount) {
@@ -1021,7 +1008,7 @@
     }
 
     /* ==========================================================================
-       2. DEFAULT PORTFOLIO DATA
+       2. DEFAULT PORTFOLIO DATA (EMAIL ONLY — ZERO WHATSAPP)
        ========================================================================== */
     const DEFAULT_DATA = {
       theme: "obsidian",
@@ -1031,10 +1018,8 @@
         name: "Bamiri Achmad",
         monogram: "BA",
         role: "Creative Web Developer & UI Engineer",
-        subrole: "Frontend & Interactive Web",
         bio: "Merancang antarmuka web modern yang presisi, interaktif, dan ringan di berbagai perangkat. Mengubah ide kompleks menjadi produk digital yang tajam secara visual maupun teknis.",
         email: "bamiriachmadp@gmail.com",
-        whatsapp: "081558144640",
         photo: "",
         stats: {
           projects: 6,
@@ -1239,15 +1224,8 @@
       return /^https?:\/\//i.test(trimmed);
     }
 
-    function formatWaLink(phone) {
-      const digits = String(phone || "").replace(/\D/g, "");
-      if (!digits) return "https://wa.me/6281558144640";
-      const normalized = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
-      return `https://wa.me/${normalized}`;
-    }
-
     /* ==========================================================================
-       3. TOAST HELPER
+       3. TOAST & CLIPBOARD HELPER
        ========================================================================== */
     let toastTimer = null;
     function showToast(msg) {
@@ -1258,6 +1236,23 @@
       toastTimer = setTimeout(() => {
         el.style.opacity = "0";
       }, 2200);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (_) {
+        showToast("Gagal menyalin teks");
+      }
+      document.body.removeChild(ta);
     }
 
     /* ==========================================================================
@@ -1288,7 +1283,7 @@
 
       const count = Math.min(130, Math.max(55, Math.floor((bgW * bgH) / 11500)));
       stars = Array.from({ length: count }, (_, idx) => {
-        const layer = idx % 3; // 0: far, 1: mid, 2: near
+        const layer = idx % 3;
         return {
           x: Math.random() * bgW,
           y: Math.random() * bgH,
@@ -1328,7 +1323,6 @@
 
       bgCtx.clearRect(0, 0, bgW, bgH);
 
-      // Mode-Specific Ambient Geometry
       if (state.bgMode === "silk") {
         for (let i = 0; i < 3; i++) {
           bgCtx.beginPath();
@@ -1359,7 +1353,6 @@
         }
       }
 
-      // 3-Layer Parallax Twinkling Starfield
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         s.y -= s.speedY * dt;
@@ -1375,7 +1368,6 @@
         bgCtx.fill();
       }
 
-      // Occasional Subtle Shooting Stars
       if (Math.random() < dt * 0.28 && shootingStars.length < 2) {
         spawnShootingStar();
       }
@@ -1409,7 +1401,7 @@
     }, { passive: true });
 
     /* ==========================================================================
-       5. 3D LANYARD ID CARD SPRING PHYSICS (AUTO-SLEEPS AT 0% CPU WHEN RESTING)
+       5. 3D LANYARD ID CARD SPRING PHYSICS (AUTO-SLEEPS WHEN RESTING)
        ========================================================================== */
     const lanyardPivot = document.getElementById("lanyard-pivot");
     const idCard = document.getElementById("id-card");
@@ -1512,7 +1504,7 @@
     });
 
     /* ==========================================================================
-       6. MODE ANTIGRAVITY (TOUCH-ACTION: NONE ONLY WHILE ACTIVELY DRAGGED)
+       6. MODE ANTIGRAVITY (TOUCH-SAFE DRAGGING)
        ========================================================================== */
     let agLoopActive = false;
     let agBodies = [];
@@ -1715,7 +1707,7 @@
               <span class="w-2.5 h-2.5 rounded-full opacity-35" style="background-color: var(--text-muted);"></span>
               <span class="w-2.5 h-2.5 rounded-full opacity-20" style="background-color: var(--text-muted);"></span>
             </div>
-            <div class="surface-card px-3 py-1 rounded-full font-mono-tech text-[10px] truncate max-w-[220px] sm:max-w-xs" style="color: var(--text-muted);">
+            <div class="surface-card px-3 py-1 rounded-full font-mono-tech text-[10px] truncate max-w-[200px] sm:max-w-xs" style="color: var(--text-muted);">
               ${escapeHtml(displayUrl)}
             </div>
             <span class="font-mono-tech text-[9px] uppercase" style="color: var(--accent);">UI PREVIEW</span>
@@ -1830,17 +1822,14 @@
 
     function syncProfileUI() {
       const p = state.profile;
-      const navMonoEl = document.getElementById("nav-monogram");
-      if (navMonoEl) navMonoEl.textContent = p.monogram;
       document.getElementById("hero-name").textContent = p.name;
       document.getElementById("hero-role").textContent = p.role;
       document.getElementById("hero-bio").textContent = p.bio;
       document.getElementById("hero-email-text").textContent = p.email;
-      document.getElementById("hero-wa-text").textContent = p.whatsapp;
-      document.getElementById("hero-wa-btn").href = formatWaLink(p.whatsapp);
+      document.getElementById("contact-email-label").textContent = p.email;
 
       document.getElementById("card-name").textContent = p.name.toUpperCase();
-      document.getElementById("card-subrole").textContent = p.subrole;
+      document.getElementById("card-subrole").textContent = p.role;
       document.getElementById("fallback-initials").textContent = p.monogram;
       document.getElementById("footer-name").textContent = p.name;
 
@@ -1895,31 +1884,39 @@
       }
     }
 
+    function renderGuestbook() {
+      const wrap = document.getElementById("guestbook-list");
+      wrap.innerHTML = state.guestbook
+        .map(
+          (g) => `
+          <div class="surface-inset rounded-2xl p-3.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-semibold text-xs">${escapeHtml(g.name)}</p>
+              <span class="font-mono-tech text-[10px]" style="color: var(--text-muted);">${escapeHtml(g.role || g.date)}</span>
+            </div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-muted);">${escapeHtml(g.note)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    /* ==========================================================================
+       10. CONTACT & GUESTBOOK EVENT HANDLERS (EMAIL ONLY)
+       ========================================================================== */
     document.getElementById("copy-email-pill").addEventListener("click", () => {
       copyTextFallback(state.profile.email, "Email disalin ke clipboard");
     });
 
-    document.getElementById("copy-wa-pill").addEventListener("click", () => {
-      copyTextFallback(state.profile.whatsapp, "Nomor WhatsApp disalin");
+    document.getElementById("contact-copy-email-btn").addEventListener("click", () => {
+      copyTextFallback(state.profile.email, "Email disalin ke clipboard");
     });
 
     document.getElementById("direct-contact-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("cf-name").value.trim();
-      const subject = document.getElementById("cf-subject").value.trim();
-      const msg = document.getElementById("cf-message").value.trim();
-      const text = encodeURIComponent(`Halo ${state.profile.name}, saya ${name}.\nTopik: ${subject}\n\n${msg}`);
-      window.open(`${formatWaLink(state.profile.whatsapp)}?text=${text}`, "_blank", "noopener,noreferrer");
-    });
-
-    document.getElementById("send-email-btn").addEventListener("click", () => {
       const name = document.getElementById("cf-name").value.trim() || "Pengunjung";
       const subject = document.getElementById("cf-subject").value.trim() || "Kolaborasi Web";
       const msg = document.getElementById("cf-message").value.trim();
-      if (!msg) {
-        showToast("Isi pesan terlebih dahulu");
-        return;
-      }
       const mailSubject = encodeURIComponent(`[Portfolio] ${subject} — ${name}`);
       const mailBody = encodeURIComponent(`Halo ${state.profile.name},\n\nNama: ${name}\n\n${msg}`);
       window.location.href = `mailto:${state.profile.email}?subject=${mailSubject}&body=${mailBody}`;
@@ -1986,7 +1983,6 @@
       }
     });
 
-    // Hidden Vault Triggers: Discreet Lock Icon in Settings OR 5 Quick Taps on Footer Copyright
     const vaultModal = document.getElementById("vault-modal");
     const setupView = document.getElementById("vault-setup-view");
     const loginView = document.getElementById("vault-login-view");
@@ -2029,7 +2025,6 @@
     }
 
     function closeOwnerVault() {
-      // Auto-lock on close
       editorView.classList.add("hidden");
       document.getElementById("vl-pin").value = "";
       vaultModal.classList.add("hidden");
@@ -2038,7 +2033,6 @@
     document.getElementById("vt-close").addEventListener("click", closeOwnerVault);
     document.getElementById("vt-backdrop").addEventListener("click", closeOwnerVault);
 
-    // Setup First-Time Custom PIN
     document.getElementById("vault-setup-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const p1 = document.getElementById("vs-pin-1").value;
@@ -2063,7 +2057,6 @@
       showToast("PIN pemilik berhasil dibuat");
     });
 
-    // Unlock with Cooldown after 5 Failed Attempts
     let failedAttempts = 0;
     let lockoutUntil = 0;
 
@@ -2108,10 +2101,8 @@
       document.getElementById("vp-name").value = p.name;
       document.getElementById("vp-mono").value = p.monogram;
       document.getElementById("vp-role").value = p.role;
-      document.getElementById("vp-subrole").value = p.subrole;
-      document.getElementById("vp-bio").value = p.bio;
       document.getElementById("vp-email").value = p.email;
-      document.getElementById("vp-wa").value = p.whatsapp;
+      document.getElementById("vp-bio").value = p.bio;
       document.getElementById("vp-stat-proj").value = p.stats.projects;
       document.getElementById("vp-stat-cert").value = p.stats.certificates;
       document.getElementById("vp-stat-award").value = p.stats.awards;
@@ -2120,7 +2111,6 @@
       renderVaultItemsList();
     }
 
-    // Compress Uploaded Image to Crisp 400x400 WebP/JPEG Embedded Data URL
     document.getElementById("vp-photo-file").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2169,10 +2159,8 @@
       state.profile.name = document.getElementById("vp-name").value.trim();
       state.profile.monogram = document.getElementById("vp-mono").value.trim().toUpperCase() || "BA";
       state.profile.role = document.getElementById("vp-role").value.trim();
-      state.profile.subrole = document.getElementById("vp-subrole").value.trim();
-      state.profile.bio = document.getElementById("vp-bio").value.trim();
       state.profile.email = document.getElementById("vp-email").value.trim();
-      state.profile.whatsapp = document.getElementById("vp-wa").value.trim();
+      state.profile.bio = document.getElementById("vp-bio").value.trim();
 
       state.profile.stats.projects = Number(document.getElementById("vp-stat-proj").value) || 0;
       state.profile.stats.certificates = Number(document.getElementById("vp-stat-cert").value) || 0;
@@ -2199,15 +2187,14 @@
         )
         .join("");
 
-    document.getElementById("copy-full-html-btn").addEventListener("click", () => {
-      const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const serializedState = JSON.stringify(state, null, 2);
-      const updatedDoc = fullDoc.replace(
-        /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
-        `const DEFAULT_DATA = ${serializedState};`
-      );
-      copyTextFallback(updatedDoc, "Kode index.html lengkap + foto disalin!");
-    });
+      wrap.querySelectorAll(".del-item-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.items = state.items.filter((x) => x.id !== btn.dataset.delId);
+          saveState();
+          renderVaultItemsList();
+          renderPortfolioTab(currentCategory);
+          showToast("Item dihapus");
+        });
       });
     }
 
@@ -2243,16 +2230,14 @@
       showToast("PIN pemilik berhasil diperbarui");
     });
 
-    document.getElementById("copy-default-data-btn").addEventListener("click", () => {
-      const exportPayload = {
-        ...state,
-        profile: {
-          ...state.profile,
-          photo: state.profile.photo.startsWith("data:") ? "assets/profile.jpg" : state.profile.photo
-        }
-      };
-      const codeSnippet = `const DEFAULT_DATA = ${JSON.stringify(exportPayload, null, 2)};`;
-      copyTextFallback(codeSnippet, "Kode DEFAULT_DATA disalin!");
+    document.getElementById("copy-full-html-btn").addEventListener("click", () => {
+      const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serializedState = JSON.stringify(state, null, 2);
+      const updatedDoc = fullDoc.replace(
+        /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
+        `const DEFAULT_DATA = ${serializedState};`
+      );
+      copyTextFallback(updatedDoc, "Kode index.html lengkap + foto disalin!");
     });
 
     /* ==========================================================================
