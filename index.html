@@ -1,185 +1,2654 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Finoratech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bamiri Achmad — Creative Web Developer &amp; Frontend Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- 1. PRELOADER -->
-  <div id="preloader" class="preloader">
-    <div class="loader-content">
-      <div class="loader-logo">FP</div>
-      <div class="loader-bar-wrap">
-        <div id="loader-bar" class="loader-bar"></div>
+  <style>
+    /* ==========================================================================
+       1. CURATED HIGH-CONTRAST THEMES & STARFIELD PALETTE TOKENS
+       ========================================================================== */
+    :root,
+    [data-theme="obsidian"] {
+      --bg: #06080f;
+      --bg-elevated: #0c101b;
+      --surface: rgba(14, 19, 31, 0.90);
+      --surface-solid: #0e131f;
+      --surface-hover: #151c2e;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.36);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-secondary: #a78bfa;
+      --accent-ink: #030712;
+      --accent-tint: rgba(56, 189, 248, 0.11);
+      --canvas-bg: #06080f;
+      --wave-1: rgba(56, 189, 248, 0.20);
+      --wave-2: rgba(167, 139, 250, 0.16);
+      --wave-3: rgba(14, 165, 233, 0.12);
+      --star-core: 224, 242, 254;
+      --star-tint: 167, 139, 250;
+      --filament: rgba(56, 189, 248, 0.22);
+    }
+
+    [data-theme="alabaster"] {
+      --bg: #f7f6f2;
+      --bg-elevated: #eeece4;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --surface-hover: #f3f1ea;
+      --border: rgba(24, 24, 27, 0.12);
+      --border-strong: rgba(15, 118, 110, 0.34);
+      --text: #131417;
+      --text-muted: #525560;
+      --accent: #0f766e;
+      --accent-secondary: #d97706;
+      --accent-ink: #ffffff;
+      --accent-tint: rgba(15, 118, 110, 0.09);
+      --canvas-bg: #f7f6f2;
+      --wave-1: rgba(15, 118, 110, 0.12);
+      --wave-2: rgba(217, 119, 6, 0.09);
+      --wave-3: rgba(2, 132, 199, 0.08);
+      --star-core: 15, 118, 110;
+      --star-tint: 217, 119, 6;
+      --filament: rgba(15, 118, 110, 0.18);
+    }
+
+    [data-theme="cobalt"] {
+      --bg: #040917;
+      --bg-elevated: #09132b;
+      --surface: rgba(11, 22, 48, 0.90);
+      --surface-solid: #0b1630;
+      --surface-hover: #112147;
+      --border: rgba(96, 165, 250, 0.18);
+      --border-strong: rgba(96, 165, 250, 0.42);
+      --text: #f8fafc;
+      --text-muted: #93c5fd;
+      --accent: #60a5fa;
+      --accent-secondary: #22d3ee;
+      --accent-ink: #030814;
+      --accent-tint: rgba(96, 165, 250, 0.13);
+      --canvas-bg: #040917;
+      --wave-1: rgba(59, 130, 246, 0.24);
+      --wave-2: rgba(34, 211, 238, 0.17);
+      --wave-3: rgba(99, 102, 241, 0.14);
+      --star-core: 219, 234, 254;
+      --star-tint: 34, 211, 238;
+      --filament: rgba(96, 165, 250, 0.24);
+    }
+
+    [data-theme="emerald"] {
+      --bg: #050c0a;
+      --bg-elevated: #0b1613;
+      --surface: rgba(13, 25, 21, 0.91);
+      --surface-solid: #0d1915;
+      --surface-hover: #13241e;
+      --border: rgba(52, 211, 153, 0.16);
+      --border-strong: rgba(52, 211, 153, 0.38);
+      --text: #f2f7f5;
+      --text-muted: #9bb3aa;
+      --accent: #34d399;
+      --accent-secondary: #fbbf24;
+      --accent-ink: #030907;
+      --accent-tint: rgba(52, 211, 153, 0.11);
+      --canvas-bg: #050c0a;
+      --wave-1: rgba(16, 185, 129, 0.20);
+      --wave-2: rgba(251, 191, 36, 0.12);
+      --wave-3: rgba(45, 212, 191, 0.13);
+      --star-core: 209, 250, 229;
+      --star-tint: 251, 191, 36;
+      --filament: rgba(52, 211, 153, 0.20);
+    }
+
+    /* ==========================================================================
+       2. ULTRA-SMOOTH HARDWARE-ACCELERATED SURFACES (NO HEAVY BACKDROP-BLUR)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .surface-interactive:hover {
+      border-color: var(--border-strong);
+      background-color: var(--surface-hover);
+      transform: translate3d(0, -3px, 0);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+
+    .btn-accent:hover {
+      opacity: 0.92;
+    }
+
+    .btn-accent:active {
+      transform: scale(0.97);
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Sliding Pill Indicator */
+    .pill-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      transition: transform 0.26s cubic-bezier(0.25, 1, 0.5, 1), width 0.26s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: 0;
+      pointer-events: none;
+      will-change: transform, width;
+    }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ==========================================================================
+       3. 3D LANYARD ID CARD (DELTA-TIME SPRING PENDULUM PHYSICS)
+       ========================================================================== */
+    .lanyard-stage {
+      perspective: 1000px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .lanyard-pendulum {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      will-change: transform;
+    }
+
+    .lanyard-strap {
+      width: 24px;
+      height: 46px;
+      background-color: var(--surface-solid);
+      border-left: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-strong);
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .lanyard-clip {
+      position: absolute;
+      bottom: -8px;
+      width: 34px;
+      height: 14px;
+      border-radius: 4px;
+      background-color: var(--text);
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .id-card-body {
+      width: 276px;
+      border-radius: 18px;
+      background-color: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .id-card-body:active {
+      cursor: grabbing;
+    }
+
+    .id-chip {
+      width: 30px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--accent-tint);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      padding: 3px;
+    }
+
+    .id-chip span {
+      border: 1px solid var(--border-strong);
+      border-radius: 1px;
+    }
+
+    .id-barcode {
+      height: 12px;
+      width: 100%;
+      opacity: 0.45;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--text) 0px,
+        var(--text) 2px,
+        transparent 2px,
+        transparent 5px,
+        var(--text) 5px,
+        var(--text) 6px,
+        transparent 6px,
+        transparent 10px
+      );
+    }
+
+    /* Antigravity Zero-G Nodes */
+    .zero-g-mode .float-node {
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      z-index: 30;
+      border-color: var(--accent) !important;
+      will-change: transform;
+    }
+
+    .zero-g-mode .float-node:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- NATIVE HIGH-REFRESH ANIMATED STARFIELD & WAVE CANVAS -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- FAST CRISP PRELOADER -->
+  <div id="preloader" role="status" aria-label="Memuat Portofolio">
+    <div class="w-48 text-center">
+      <div class="font-display text-2xl font-bold tracking-wider mb-3" style="color: var(--accent);">BA</div>
+      <div class="w-full h-1 rounded-full overflow-hidden mb-2" style="background-color: var(--border);">
+        <div id="preloader-bar" class="h-full w-0 transition-all duration-75" style="background-color: var(--accent);"></div>
       </div>
-      <p id="loader-percent" class="loader-percent">0%</p>
+      <div id="preloader-pct" class="font-mono-tech text-xs" style="color: var(--text-muted);">0%</div>
     </div>
   </div>
 
-  <!-- 2. FLOATING PILL NAVBAR -->
-  <nav class="floating-nav">
-    <a href="#home" class="nav-link active">Home</a>
-    <a href="#about" class="nav-link">About</a>
-    <a href="#portfolio" class="nav-link">Portfolio</a>
-    <a href="#contact" class="nav-link">Contact</a>
-  </nav>
+  <!-- FLOATING COMPACT TOP NAVIGATION BAR -->
+  <header class="fixed top-3 sm:top-5 inset-x-0 z-40 px-3 sm:px-6">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3">
+      <!-- Monogram Button (Secret Trigger 1: Tap 5x within 2.5s) -->
+      <button id="monogram-trigger" type="button" aria-label="Bamiri Achmad Monogram"
+        class="surface-card h-10 px-3 rounded-full flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 transition-transform">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 28 28" fill="none">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="2" />
+          <path d="M8 20V8H13.2C14.9 8 16 8.9 16 10.4C16 11.5 15.3 12.3 14.3 12.6C15.5 12.9 16.3 13.8 16.3 15.1C16.3 16.8 15.1 17.8 13.2 17.8H8" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 20L20.2 11L22.9 20M18.3 17.4H22.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="nav-monogram-text" class="font-display font-bold text-xs tracking-wider">BA</span>
+      </button>
 
-  <!-- 3. HERO SECTION & INTERACTIVE 3D ID CARD -->
-  <section id="home" class="section hero-section">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <span class="badge">Available for Collaboration</span>
-        <h1>Welcome to <br><span class="gradient-text">My Portfolio</span></h1>
-        <p class="subtitle">
-          Membangun aplikasi web modern, antarmuka presisi tinggi, dan ekosistem digital yang cepat serta mandiri.
-        </p>
-        <div class="hero-actions">
-          <a href="#portfolio" class="btn btn-primary">Lihat Projek</a>
-          <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
-        </div>
-        <div class="social-links">
-          <a href="https://github.com/finoratech6" target="_blank" rel="noopener">GitHub</a>
-          <span>•</span>
-          <a href="#contact">Instagram</a>
-          <span>•</span>
-          <a href="#contact">LinkedIn</a>
-        </div>
-      </div>
+      <!-- Sliding Pill Navigation -->
+      <nav id="main-nav" aria-label="Navigasi Utama"
+        class="surface-card relative h-10 px-1 rounded-full flex items-center justify-between sm:justify-center gap-0.5 sm:gap-1 min-w-0 flex-1 sm:flex-initial max-w-[315px] sm:max-w-none">
+        <div id="main-nav-pill" class="pill-indicator opacity-0"></div>
+        <a href="#home" data-sec="home" class="nav-item relative z-10 px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors">Home</a>
+        <a href="#about" data-sec="about" class="nav-item relative z-10 px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors">About</a>
+        <a href="#portfolio" data-sec="portfolio" class="nav-item relative z-10 px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors">Portfolio</a>
+        <a href="#contact" data-sec="contact" class="nav-item relative z-10 px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors">Contact</a>
+      </nav>
 
-      <!-- Lanyard / 3D Tilt ID Card -->
-      <div class="hero-card-wrap">
-        <div class="lanyard-strap"></div>
-        <div id="id-card" class="id-card">
-          <div class="id-card-glare"></div>
-          <div class="id-header">
-            <span class="id-chip"></span>
-            <span class="id-tag">CREATOR PASS</span>
-          </div>
-          <div class="id-avatar">
-            <img src="assets/profile.jpg" alt="Profile" onerror="this.src='https://via.placeholder.com/150/1e293b/38bdf8?text=ID'">
-          </div>
-          <div class="id-info">
-            <h3>Finoratech</h3>
-            <p>Frontend & Web App Builder</p>
-          </div>
-          <div class="id-footer">
-            <span>ID: #FNR-2026</span>
-            <span class="status-dot">● ONLINE</span>
-          </div>
-        </div>
-      </div>
+      <!-- Settings Trigger -->
+      <button id="open-settings-btn" type="button" aria-label="Pengaturan Tampilan"
+        class="surface-card h-10 w-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform">
+        <svg class="w-4 h-4" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </button>
     </div>
-  </section>
+  </header>
 
-  <!-- 4. ABOUT, STATS & MUSIC WIDGET -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div class="about-grid">
-        <div class="glass-card about-bio">
-          <h3>Profil & Fokus</h3>
-          <p>
-            Berfokus pada pengembangan produk web interaktif, desain UI/UX berdaya tarik visual tinggi, serta arsitektur berbasis browser yang ringan dan responsif di berbagai perangkat.
+  <main class="relative z-10">
+    <!-- ========================================================================
+         HERO SECTION & 3D LANYARD ID CARD
+         ======================================================================== -->
+    <section id="home" class="min-h-screen flex items-center pt-24 pb-14 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left reveal-item visible">
+          <!-- Clean Text Badge (No green dots) -->
+          <div id="hero-badge" class="float-node inline-block px-3.5 py-1.5 rounded-full font-mono-tech text-[11px] font-medium tracking-wider uppercase mb-5 border"
+            style="background-color: var(--accent-tint); border-color: var(--border-strong); color: var(--accent);">
+            AVAILABLE FOR COLLABORATION
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.08] mb-3.5">
+            Welcome to <br />
+            <span style="color: var(--accent);">My Portfolio</span>
+          </h1>
+
+          <p class="font-display text-lg sm:text-xl font-semibold mb-3.5">
+            Hi, I'm <span id="hero-name">Bamiri Achmad</span>
+            <span class="block sm:inline font-normal text-sm sm:text-base mt-1 sm:mt-0" style="color: var(--text-muted);">
+              — <span id="hero-role">Creative Web Developer &amp; Frontend Engineer</span>
+            </span>
           </p>
-          <div class="stats-row">
-            <div class="stat-box">
-              <strong id="stat-projects">0</strong>
-              <span>Projects</span>
-            </div>
-            <div class="stat-box">
-              <strong id="stat-certs">0</strong>
-              <span>Certificates</span>
-            </div>
-            <div class="stat-box">
-              <strong id="stat-awards">0</strong>
-              <span>Awards</span>
-            </div>
+
+          <p id="hero-bio" class="text-sm sm:text-base max-w-xl mx-auto lg:mx-0 mb-7 leading-relaxed" style="color: var(--text-muted);">
+            Berawal dari rasa penasaran, sekarang menjadi passion. Saya merancang dan membangun antarmuka web modern yang presisi, interaktif, dan responsif—mengubah ide menjadi pengalaman digital yang nyata.
+          </p>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-7">
+            <a href="#portfolio" class="btn-accent px-6 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+              Lihat Projek
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a id="hero-wa-cta" href="https://wa.me/6281558144640?text=Halo%20Bamiri%20Achmad,%20saya%20tertarik%20untuk%20berkolaborasi!" target="_blank" rel="noopener"
+              class="surface-card surface-interactive px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center gap-2">
+              <svg class="w-4 h-4" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              Chat WhatsApp
+            </a>
+          </div>
+
+          <!-- One-Click Copy Contact Pills & Working GitHub Link -->
+          <div class="surface-card rounded-2xl p-3 inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 text-xs">
+            <button type="button" id="hero-copy-email" title="Klik untuk menyalin email"
+              class="px-3 py-1.5 rounded-xl border inline-flex items-center gap-2 cursor-pointer hover:opacity-85 transition-opacity"
+              style="background-color: var(--bg-elevated); border-color: var(--border);">
+              <svg class="w-3.5 h-3.5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span id="hero-email-text">bamiriachmadp@gmail.com</span>
+            </button>
+
+            <button type="button" id="hero-copy-wa" title="Klik untuk menyalin nomor WhatsApp"
+              class="px-3 py-1.5 rounded-xl border inline-flex items-center gap-2 cursor-pointer hover:opacity-85 transition-opacity"
+              style="background-color: var(--bg-elevated); border-color: var(--border);">
+              <svg class="w-3.5 h-3.5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span id="hero-wa-text">081558144640</span>
+            </button>
+
+            <a id="hero-github-link" href="https://github.com/finoratech6" target="_blank" rel="noopener" aria-label="GitHub Profile"
+              class="px-3 py-1.5 rounded-xl border inline-flex items-center gap-1.5 hover:opacity-85 transition-opacity"
+              style="background-color: var(--bg-elevated); border-color: var(--border);">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
           </div>
         </div>
 
-        <!-- Mini Playlist / Daily Rotation Widget -->
-        <div class="glass-card music-widget">
-          <div class="music-header">
-            <span class="music-badge">NgodingTime • Daily Rotation</span>
-            <button id="music-toggle" class="music-btn" aria-label="Play/Pause">▶</button>
+        <!-- Right 3D Lanyard ID Card -->
+        <div class="lg:col-span-5 flex flex-col items-center lanyard-stage reveal-item visible">
+          <div id="lanyard-pendulum" class="lanyard-pendulum">
+            <div class="lanyard-strap">
+              <div class="lanyard-clip">
+                <span class="w-4 h-1 rounded-full bg-current opacity-75"></span>
+              </div>
+            </div>
+
+            <div id="id-card-body" class="id-card-body p-4">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[10px] font-semibold tracking-widest uppercase" style="color: var(--text-muted);">
+                  DEVELOPER PASS
+                </span>
+                <div class="id-chip" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <!-- Profile Photo Container -->
+              <div class="relative w-full h-60 rounded-xl overflow-hidden mb-3 border" style="background-color: var(--bg-elevated); border-color: var(--border);">
+                <img id="id-photo-img" src="assets/profile.jpg" alt="Bamiri Achmad"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.style.display='none'; document.getElementById('id-photo-fallback').style.display='flex';" />
+
+                <!-- Clean Geometric Monogram Fallback -->
+                <div id="id-photo-fallback" class="hidden w-full h-full flex-col items-center justify-center p-5 text-center">
+                  <svg class="w-16 h-16 mb-3" viewBox="0 0 64 64" fill="none">
+                    <rect x="4" y="4" width="56" height="56" rx="14" stroke="var(--accent)" stroke-width="2" />
+                    <circle cx="32" cy="25" r="9" stroke="var(--text)" stroke-width="2" />
+                    <path d="M16 50C16 41.7 23.2 36 32 36C40.8 36 48 41.7 48 50" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <p id="fallback-name" class="font-display text-sm font-bold">Bamiri Achmad</p>
+                  <p class="font-mono-tech text-[10px] mt-1" style="color: var(--text-muted);">
+                    CREATIVE DEVELOPER
+                  </p>
+                </div>
+
+                <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent text-white">
+                  <div class="font-display text-[10px] font-bold tracking-widest uppercase text-white/80">CREATIVE DEVELOPER</div>
+                  <div id="card-name-text" class="font-display text-sm font-bold text-white uppercase">BAMIRI ACHMAD</div>
+                  <div id="card-role-text" class="font-mono-tech text-[10px] text-white/75 truncate">Creative Web Developer &amp; Frontend Engineer</div>
+                </div>
+              </div>
+
+              <div class="id-barcode mb-2.5"></div>
+              <div class="flex items-center justify-between pt-2 border-t font-mono-tech text-[10px]" style="border-color: var(--border); color: var(--text-muted);">
+                <span id="card-serial-text">ID: #BAM-2026</span>
+                <span style="color: var(--accent);">VERIFIED CREATOR</span>
+              </div>
+            </div>
           </div>
-          <div class="track-info">
-            <strong id="track-title">Midnight Coding Flow</strong>
-            <span id="track-artist">Lo-Fi Beats • Focus Mode</span>
+          <span class="font-mono-tech text-[10px] mt-3 opacity-65" style="color: var(--text-muted);">
+            Geser atau sentuh kartu ID
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ABOUT SECTION (NARRATIVE BIO, DYNAMIC STATS, TIMELINE & CORE SKILLS)
+         ======================================================================== -->
+    <section id="about" class="py-16 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8 reveal-item">
+          <span class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--accent);">01 / PROFILE &amp; JOURNEY</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight mt-1">About Me</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal-item">
+            <div>
+              <h3 class="font-display text-xl font-bold mb-3">Rekayasa Antarmuka yang Cepat &amp; Presisi</h3>
+              <p id="about-text-main" class="text-sm sm:text-[15px] leading-relaxed mb-4" style="color: var(--text-muted);">
+                Saya Bamiri Achmad, pengembang web kreatif dan frontend engineer yang berfokus pada pengalaman digital berkecepatan tinggi. Setiap tata letak, tipografi, dan gerakan dirancang agar terasa ringan serta nyaman di layar ponsel maupun desktop.
+              </p>
+              <p class="text-sm sm:text-[15px] leading-relaxed mb-7" style="color: var(--text-muted);">
+                Berpengalaman membangun sistem desain adaptif, aplikasi web berbasis browser yang mandiri, serta eksplorasi visual interaktif berbasis HTML5 Canvas dan fisika pegas antarmuka.
+              </p>
+            </div>
+
+            <!-- Dynamically Calculated Stat Counters -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="float-node rounded-xl p-4 border" style="background-color: var(--bg-elevated); border-color: var(--border);">
+                <div class="font-mono-tech text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted);">Projects</div>
+                <strong id="stat-projects" class="stat-counter font-display text-2xl sm:text-3xl font-bold" style="color: var(--accent);">3</strong>
+              </div>
+              <div class="float-node rounded-xl p-4 border" style="background-color: var(--bg-elevated); border-color: var(--border);">
+                <div class="font-mono-tech text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted);">Certificates</div>
+                <strong id="stat-certs" class="stat-counter font-display text-2xl sm:text-3xl font-bold" style="color: var(--accent);">2</strong>
+              </div>
+              <div class="float-node rounded-xl p-4 border" style="background-color: var(--bg-elevated); border-color: var(--border);">
+                <div class="font-mono-tech text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted);">Tech Stack</div>
+                <strong id="stat-stack" class="stat-counter font-display text-2xl sm:text-3xl font-bold" style="color: var(--accent);">3</strong>
+              </div>
+            </div>
           </div>
-          <div class="equalizer" id="equalizer">
-            <span></span><span></span><span></span><span></span><span></span>
+
+          <!-- Career/Learning Timeline & Core Skills -->
+          <div class="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal-item">
+            <div>
+              <h3 class="font-display text-lg font-bold mb-5">Perjalanan &amp; Pengalaman</h3>
+              <div id="timeline-list" class="relative pl-5 space-y-5 border-l" style="border-color: var(--border-strong);"></div>
+            </div>
+
+            <div class="pt-6 mt-6 border-t" style="border-color: var(--border);">
+              <div class="font-mono-tech text-[10px] uppercase tracking-wider mb-3" style="color: var(--text-muted);">Core Skills</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="float-node px-3 py-1 rounded-full font-mono-tech text-[11px] border" style="background-color: var(--bg-elevated); border-color: var(--border);">HTML5 / CSS3</span>
+                <span class="float-node px-3 py-1 rounded-full font-mono-tech text-[11px] border" style="background-color: var(--bg-elevated); border-color: var(--border);">Tailwind CSS</span>
+                <span class="float-node px-3 py-1 rounded-full font-mono-tech text-[11px] border" style="background-color: var(--bg-elevated); border-color: var(--border);">JavaScript ES6+</span>
+                <span class="float-node px-3 py-1 rounded-full font-mono-tech text-[11px] border" style="background-color: var(--bg-elevated); border-color: var(--border);">HTML5 Canvas</span>
+                <span class="float-node px-3 py-1 rounded-full font-mono-tech text-[11px] border" style="background-color: var(--bg-elevated); border-color: var(--border);">GitHub Pages</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ========================================================================
+         PORTFOLIO SHOWCASE (SLIDING TABS: PROJECTS, CERTIFICATES, TECH STACK)
+         ======================================================================== -->
+    <section id="portfolio" class="py-16 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8 reveal-item">
+          <span class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--accent);">02 / SELECTED WORKS</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight mt-1">Portfolio</h2>
+          <p class="text-sm mt-1" style="color: var(--text-muted);">
+            Eksplorasi proyek aplikasi web, sertifikasi keahlian, serta teknologi utama yang digunakan.
+          </p>
+        </div>
+
+        <!-- Sliding Filter Tabs -->
+        <div class="mb-7 overflow-x-auto pb-1 reveal-item">
+          <div id="cat-bar" class="surface-card relative inline-flex p-1 rounded-full gap-1" role="tablist">
+            <div id="cat-pill" class="pill-indicator opacity-0"></div>
+            <button type="button" class="cat-btn relative z-10 px-4 sm:px-5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors" data-cat="Projects">Projects</button>
+            <button type="button" class="cat-btn relative z-10 px-4 sm:px-5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors" data-cat="Certificates">Certificates</button>
+            <button type="button" class="cat-btn relative z-10 px-4 sm:px-5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors" data-cat="Tech Stack">Tech Stack</button>
+          </div>
+        </div>
+
+        <!-- Portfolio Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CONTACT & VISITOR GUESTBOOK SECTION
+         ======================================================================== -->
+    <section id="contact" class="py-16 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8 reveal-item">
+          <span class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--accent);">03 / CONNECT &amp; GUESTBOOK</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight mt-1">Hubungi Saya</h2>
+          <p class="text-sm mt-1" style="color: var(--text-muted);">
+            Terhubung langsung via WhatsApp, Email, atau tinggalkan pesan di buku tamu pengunjung.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Direct Contact Cards & Quick Message -->
+          <div class="lg:col-span-6 space-y-4 reveal-item">
+            <div class="surface-card rounded-2xl p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-mono-tech text-[10px] uppercase tracking-wider" style="color: var(--accent);">WhatsApp Direct</div>
+                <div id="card-wa-display" class="font-display text-base font-bold mt-0.5 truncate">081558144640</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="copy-wa-btn" class="px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer hover:opacity-80"
+                  style="background-color: var(--bg-elevated); border-color: var(--border);">
+                  Salin
+                </button>
+                <a id="open-wa-card-link" href="https://wa.me/6281558144640" target="_blank" rel="noopener"
+                  class="btn-accent px-3.5 py-2 rounded-xl text-xs font-bold">
+                  Chat
+                </a>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-mono-tech text-[10px] uppercase tracking-wider" style="color: var(--accent);">Email Resmi</div>
+                <div id="card-email-display" class="font-display text-sm font-bold mt-0.5 truncate">bamiriachmadp@gmail.com</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="copy-email-btn" class="px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer hover:opacity-80"
+                  style="background-color: var(--bg-elevated); border-color: var(--border);">
+                  Salin
+                </button>
+                <a id="open-email-card-link" href="mailto:bamiriachmadp@gmail.com"
+                  class="btn-accent px-3.5 py-2 rounded-xl text-xs font-bold">
+                  Kirim
+                </a>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5">
+              <h3 class="font-display text-base font-bold mb-3">Kirim Pesan Langsung</h3>
+              <form id="contact-form" class="space-y-3">
+                <input type="text" id="msg-sender-name" placeholder="Nama Anda" required
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border focus:outline-none"
+                  style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--text);" />
+                <textarea id="msg-sender-body" rows="3" placeholder="Tulis pesan atau detail diskusi proyek..." required
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border focus:outline-none"
+                  style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--text);"></textarea>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="submit" data-via="wa" class="btn-accent py-2.5 px-3 rounded-xl text-xs font-bold cursor-pointer">
+                    Kirim via WhatsApp
+                  </button>
+                  <button type="submit" data-via="email" class="py-2.5 px-3 rounded-xl text-xs font-semibold border cursor-pointer hover:opacity-85"
+                    style="background-color: var(--bg-elevated); border-color: var(--border);">
+                    Kirim via Email
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Visitor Guestbook / Comment Wall -->
+          <div class="lg:col-span-6 surface-card rounded-2xl p-6 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-lg font-bold">Buku Tamu Pengunjung</h3>
+                <span id="guestbook-count" class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full border"
+                  style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--accent);">0 Pesan</span>
+              </div>
+
+              <form id="guestbook-form" class="space-y-2.5 mb-5">
+                <input type="text" id="gb-name" maxlength="40" placeholder="Nama Anda" required
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border focus:outline-none"
+                  style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--text);" />
+                <textarea id="gb-message" rows="2" maxlength="220" placeholder="Tulis komentar atau kesan Anda..." required
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border focus:outline-none"
+                  style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--text);"></textarea>
+                <button type="submit" class="btn-accent w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+                  Kirim Komentar
+                </button>
+              </form>
+            </div>
+
+            <div id="guestbook-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 py-8 px-4 border-t text-xs" style="border-color: var(--border); color: var(--text-muted);">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div><strong id="footer-name" style="color: var(--text);">Bamiri Achmad</strong> • © 2026</div>
+      <div class="flex items-center gap-4 font-mono-tech text-[11px]">
+        <span id="footer-email">bamiriachmadp@gmail.com</span>
+        <span>•</span>
+        <span id="footer-wa">081558144640</span>
+      </div>
     </div>
-  </section>
-
-  <!-- 5. PORTFOLIO & TAB FILTER -->
-  <section id="portfolio" class="section">
-    <div class="container">
-      <h2 class="section-title">Portfolio Showcase</h2>
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="projects">Projects</button>
-        <button class="tab-btn" data-tab="certificates">Certificates</button>
-        <button class="tab-btn" data-tab="achievements">Achievements</button>
-        <button class="tab-btn" data-tab="stack">Tech Stack</button>
-      </div>
-
-      <div id="portfolio-grid" class="portfolio-grid">
-        <!-- Diisi otomatis oleh js/app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CONTACT & COMMENT WALL -->
-  <section id="contact" class="section">
-    <div class="container contact-grid">
-      <div class="glass-card">
-        <h3>Kirim Pesan</h3>
-        <form id="contact-form" class="form-stack">
-          <input type="text" placeholder="Nama Anda" required />
-          <input type="email" placeholder="Email Anda" required />
-          <textarea rows="4" placeholder="Tulis pesan atau diskusi proyek..." required></textarea>
-          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
-        </form>
-      </div>
-
-      <div class="glass-card">
-        <h3>Jejak Pengunjung</h3>
-        <form id="comment-form" class="form-stack">
-          <input type="text" id="comment-name" placeholder="Nama tampilan" required />
-          <input type="text" id="comment-msg" placeholder="Tulis komentar singkat..." required />
-          <button type="submit" class="btn btn-outline">Posting Komentar</button>
-        </form>
-        <div id="comment-list" class="comment-list"></div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>© 2026 Finoratech • Hosted on GitHub Pages</p>
   </footer>
 
-  <!-- MODAL DETAIL PROYEK -->
-  <div id="detail-modal" class="modal hidden">
-    <div class="modal-backdrop" id="modal-close-bg"></div>
-    <div class="modal-box glass-card">
-      <button id="modal-close" class="modal-close">✕</button>
-      <span id="modal-category" class="badge">Project</span>
-      <h3 id="modal-title">Judul Proyek</h3>
-      <p id="modal-desc">Deskripsi lengkap proyek...</p>
-      <div id="modal-tags" class="tag-list"></div>
-      <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn btn-primary">Buka Live Demo ↗</a>
+  <!-- MODAL: PORTFOLIO ITEM DETAILS -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75" role="dialog" aria-modal="true">
+    <div class="surface-card max-w-md w-full rounded-2xl p-6 relative" style="background-color: var(--surface-solid);">
+      <button id="close-project-modal" type="button" aria-label="Tutup"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full border flex items-center justify-center text-xs cursor-pointer"
+        style="background-color: var(--bg-elevated); border-color: var(--border);">
+        ✕
+      </button>
+      <span id="pm-cat" class="font-mono-tech text-[11px] uppercase tracking-wider" style="color: var(--accent);">Category</span>
+      <h3 id="pm-title" class="font-display text-xl font-bold mt-1 mb-2.5">Judul Item</h3>
+      <p id="pm-summary" class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);">Deskripsi...</p>
+      <div id="pm-tags" class="flex flex-wrap gap-1.5 mb-6"></div>
+      <a id="pm-url" href="#" target="_blank" rel="noopener" class="btn-accent w-full py-3 rounded-xl text-xs font-bold flex items-center justify-center">
+        Buka Projek ↗
+      </a>
     </div>
   </div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <!-- MODAL: PUBLIC SETTINGS (THEMES, STARFIELD BG PRESETS, ANTIGRAVITY & SUBTLE VAULT LOCK) -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75" role="dialog" aria-modal="true">
+    <div class="surface-card max-w-md w-full rounded-2xl p-6 relative space-y-5" style="background-color: var(--surface-solid);">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-bold">Pengaturan Tampilan</h3>
+        <button id="close-settings-modal" type="button" aria-label="Tutup"
+          class="w-8 h-8 rounded-full border flex items-center justify-center text-xs cursor-pointer"
+          style="background-color: var(--bg-elevated); border-color: var(--border);">
+          ✕
+        </button>
+      </div>
+
+      <!-- 4 Curated Themes -->
+      <div>
+        <div class="font-mono-tech text-[10px] uppercase tracking-wider mb-2.5" style="color: var(--text-muted);">Tema Tampilan</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="theme-opt p-3 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer" data-theme="obsidian" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #38bdf8;"></span>
+            <span class="text-xs font-semibold">Obsidian Nocturne</span>
+          </button>
+          <button type="button" class="theme-opt p-3 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer" data-theme="alabaster" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #0f766e;"></span>
+            <span class="text-xs font-semibold">Alabaster Daylight</span>
+          </button>
+          <button type="button" class="theme-opt p-3 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer" data-theme="cobalt" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #60a5fa;"></span>
+            <span class="text-xs font-semibold">Cobalt Velocity</span>
+          </button>
+          <button type="button" class="theme-opt p-3 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer" data-theme="emerald" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #34d399;"></span>
+            <span class="text-xs font-semibold">Emerald Sovereign</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Selectable Starfield & Ambient Animation Presets -->
+      <div>
+        <div class="font-mono-tech text-[10px] uppercase tracking-wider mb-2.5" style="color: var(--text-muted);">Animasi Latar Belakang</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" class="bg-preset-opt py-2.5 px-2 rounded-xl border text-[11px] font-semibold cursor-pointer text-center" data-bg="silk" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            Silk Waves + Stars
+          </button>
+          <button type="button" class="bg-preset-opt py-2.5 px-2 rounded-xl border text-[11px] font-semibold cursor-pointer text-center" data-bg="starfield" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            Cosmic Starfield
+          </button>
+          <button type="button" class="bg-preset-opt py-2.5 px-2 rounded-xl border text-[11px] font-semibold cursor-pointer text-center" data-bg="rings" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            Kinetic Rings + Stars
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Antigravity Toggle -->
+      <div class="p-3.5 rounded-xl border space-y-2.5" style="background-color: var(--bg-elevated); border-color: var(--border);">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold">Mode Antigravity</div>
+            <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">Apungkan lencana, kartu statistik &amp; keahlian secara interaktif.</p>
+          </div>
+          <button id="toggle-zerog-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border shrink-0 cursor-pointer"
+            style="background-color: var(--surface-solid); border-color: var(--border);">
+            Off
+          </button>
+        </div>
+        <button id="reset-zerog-pos-btn" type="button" class="hidden w-full py-1.5 rounded-lg text-[11px] font-semibold border cursor-pointer hover:opacity-85"
+          style="background-color: var(--surface-solid); border-color: var(--border); color: var(--accent);">
+          Reset Posisi Elemen
+        </button>
+      </div>
+
+      <!-- Subtle Small Lock Icon in Bottom-Right Footer -->
+      <div class="pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border); color: var(--text-muted);">
+        <span>Starfield &amp; Motion Engine</span>
+        <button id="stealth-vault-btn" type="button" aria-label="Akses Pemilik"
+          class="p-1.5 rounded-lg opacity-45 hover:opacity-100 transition-opacity cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0110 0v4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HIDDEN OWNER ACCOUNT VAULT (SHA-256 CUSTOM PASSWORD/PIN) -->
+  <div id="vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80" role="dialog" aria-modal="true">
+    <div class="surface-card max-w-2xl w-full max-h-[90vh] rounded-2xl flex flex-col overflow-hidden" style="background-color: var(--surface-solid);">
+      <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+        <div>
+          <h3 class="font-display text-base font-bold">Brankas Akun Pemilik</h3>
+          <p class="text-[11px]" style="color: var(--text-muted);">Otomatis terkunci kembali saat jendela ditutup.</p>
+        </div>
+        <button id="close-vault-btn" type="button" aria-label="Tutup & Kunci"
+          class="w-8 h-8 rounded-full border flex items-center justify-center text-xs cursor-pointer"
+          style="background-color: var(--bg-elevated); border-color: var(--border);">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+        <!-- VIEW 1: FIRST-TIME CUSTOM PASSWORD / PIN SETUP -->
+        <div id="vault-setup-view" class="hidden max-w-sm mx-auto py-4 space-y-4">
+          <div class="text-center">
+            <div class="w-11 h-11 rounded-full mx-auto mb-3 flex items-center justify-center border" style="background-color: var(--accent-tint); border-color: var(--border-strong); color: var(--accent);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h4 class="font-display text-base font-bold">Buat Sandi / PIN Kustom</h4>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-muted);">
+              Belum ada sandi tersimpan. Buat sandi atau PIN versi Anda sendiri (minimal 4 karakter). Hanya hash SHA-256 yang disimpan.
+            </p>
+          </div>
+
+          <form id="vault-setup-form" class="space-y-3">
+            <input type="password" id="setup-pass-1" minlength="4" maxlength="40" placeholder="Sandi / PIN baru (min. 4 karakter)" required
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none"
+              style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--text);" />
+            <input type="password" id="setup-pass-2" minlength="4" maxlength="40" placeholder="Konfirmasi sandi / PIN baru" required
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none"
+              style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--text);" />
+            <p id="setup-error" class="text-xs text-red-400 hidden"></p>
+            <button type="submit" class="btn-accent w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+              Simpan Sandi &amp; Buka Akun
+            </button>
+          </form>
+        </div>
+
+        <!-- VIEW 2: LOGIN WITH USER'S CUSTOM PASSWORD / PIN -->
+        <div id="vault-login-view" class="hidden max-w-sm mx-auto py-4 space-y-4">
+          <div class="text-center">
+            <h4 class="font-display text-base font-bold">Verifikasi Pemilik</h4>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">
+              Masukkan sandi atau PIN pribadi yang telah Anda tetapkan.
+            </p>
+          </div>
+
+          <form id="vault-login-form" class="space-y-3">
+            <input type="password" id="login-pass-input" placeholder="Sandi / PIN Anda" required
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm text-center border focus:outline-none"
+              style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--text);" />
+            <p id="login-error" class="text-xs text-red-400 text-center hidden"></p>
+            <button type="submit" class="btn-accent w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+              Buka Brankas Akun
+            </button>
+          </form>
+
+          <div class="pt-3 border-t text-center" style="border-color: var(--border);">
+            <button id="forgot-reset-trigger" type="button" class="text-[11px] underline opacity-75 hover:opacity-100 cursor-pointer" style="color: var(--text-muted);">
+              Lupa sandi? Reset sandi &amp; data lokal
+            </button>
+            <div id="forgot-confirm-box" class="hidden mt-3 p-3 rounded-xl border text-left space-y-2" style="background-color: var(--bg-elevated); border-color: var(--border);">
+              <p class="text-[11px]" style="color: var(--text-muted);">
+                Tindakan ini akan menghapus hash sandi lama dan mengembalikan data lokal ke bawaan agar Anda dapat membuat sandi baru.
+              </p>
+              <button id="confirm-factory-reset" type="button" class="w-full py-2 rounded-lg text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40 cursor-pointer">
+                Konfirmasi Reset &amp; Buat Sandi Baru
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: UNLOCKED OWNER DASHBOARD -->
+        <div id="vault-dashboard-view" class="hidden space-y-5">
+          <div class="flex items-center justify-between p-3 rounded-xl border" style="background-color: var(--accent-tint); border-color: var(--border-strong);">
+            <span class="font-mono-tech text-[11px] font-semibold" style="color: var(--accent);">
+              SESI PEMILIK AKTIF (SHA-256)
+            </span>
+            <button id="manual-lock-btn" type="button" class="text-xs font-bold underline cursor-pointer">
+              Kunci Sekarang
+            </button>
+          </div>
+
+          <!-- 1. Profile Photo & Identity -->
+          <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <h4 class="font-display text-sm font-bold">1. Foto Profil Kartu ID &amp; Identitas</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="btn-accent py-2.5 px-3 rounded-xl text-xs font-bold text-center cursor-pointer">
+                Unggah Foto (Auto-Kompres 360px)
+                <input type="file" id="edit-photo-file" accept="image/*" class="hidden" />
+              </label>
+              <button id="remove-photo-btn" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold border cursor-pointer"
+                style="background-color: var(--surface-solid); border-color: var(--border);">
+                Reset ke assets/profile.jpg
+              </button>
+            </div>
+
+            <div>
+              <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Atau Tempel URL Foto Profil</label>
+              <input type="text" id="edit-photo-url" placeholder="https://... atau assets/profile.jpg"
+                class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-2">
+                <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Nama Lengkap</label>
+                <input type="text" id="edit-name" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+              <div>
+                <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Inisial Monogram</label>
+                <input type="text" id="edit-monogram" maxlength="3" class="w-full px-3 py-2 rounded-xl text-xs border uppercase focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Peran / Tagline</label>
+                <input type="text" id="edit-role" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+              <div>
+                <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Teks Lencana Atas</label>
+                <input type="text" id="edit-badge" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Paragraf Bio</label>
+              <textarea id="edit-bio" rows="2" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);"></textarea>
+            </div>
+          </div>
+
+          <!-- 2. Contact & Social URL -->
+          <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <h4 class="font-display text-sm font-bold">2. Kontak &amp; Tautan GitHub</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Alamat Email</label>
+                <input type="email" id="edit-email" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+              <div>
+                <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">Nomor WhatsApp</label>
+                <input type="text" id="edit-wa" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono-tech text-[10px] mb-1" style="color: var(--text-muted);">URL Profil GitHub</label>
+              <input type="url" id="edit-github" class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+            </div>
+
+            <button id="save-account-profile-btn" type="button" class="btn-accent w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+              Simpan Perubahan Profil &amp; Kontak
+            </button>
+          </div>
+
+          <!-- 3. Journey Timeline Manager -->
+          <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <h4 class="font-display text-sm font-bold">3. Kelola Linimasa Perjalanan</h4>
+            <form id="add-timeline-form" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="tl-period" placeholder="Periode (mis. 2025 — SEKARANG)" required
+                  class="px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+                <input type="text" id="tl-title" placeholder="Judul Peran / Pencapaian" required
+                  class="px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+              <textarea id="tl-desc" rows="2" placeholder="Deskripsi singkat perjalanan..." required
+                class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);"></textarea>
+              <button type="submit" class="btn-accent w-full py-2 rounded-xl text-xs font-bold cursor-pointer">
+                + Tambah Linimasa
+              </button>
+            </form>
+            <div id="owner-timeline-list" class="space-y-1.5 max-h-32 overflow-y-auto pt-2 border-t" style="border-color: var(--border);"></div>
+          </div>
+
+          <!-- 4. Portfolio Items Manager -->
+          <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <h4 class="font-display text-sm font-bold">4. Kelola Item Portofolio (Otomatis Hitung Statistik)</h4>
+            <form id="add-project-form" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <select id="np-cat" class="px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);">
+                  <option value="Projects">Tab: Projects</option>
+                  <option value="Certificates">Tab: Certificates</option>
+                  <option value="Tech Stack">Tab: Tech Stack</option>
+                </select>
+                <input type="text" id="np-title" placeholder="Judul Item" required
+                  class="px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+              <textarea id="np-summary" rows="2" placeholder="Deskripsi singkat..." required
+                class="w-full px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);"></textarea>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="np-tags" placeholder="Tags (HTML, JS, Canvas)"
+                  class="px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+                <input type="url" id="np-url" placeholder="URL Projek (kosongkan jika tidak ada)"
+                  class="px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                  style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              </div>
+              <button type="submit" class="btn-accent w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+                + Tambah Item Baru
+              </button>
+            </form>
+
+            <div id="owner-projects-list" class="space-y-1.5 max-h-40 overflow-y-auto pt-2 border-t" style="border-color: var(--border);"></div>
+          </div>
+
+          <!-- 5. Security, JSON Backup & Factory Reset -->
+          <div class="p-4 rounded-xl border space-y-3" style="background-color: var(--bg-elevated); border-color: var(--border);">
+            <h4 class="font-display text-sm font-bold">5. Ubah Sandi/PIN, Cadangan JSON &amp; Reset</h4>
+            <form id="change-pass-form" class="flex gap-2">
+              <input type="password" id="new-owner-pass" minlength="4" maxlength="40" placeholder="Sandi / PIN baru (min. 4 karakter)" required
+                class="flex-1 px-3 py-2 rounded-xl text-xs border focus:outline-none"
+                style="background-color: var(--surface-solid); border-color: var(--border); color: var(--text);" />
+              <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0">
+                Ubah Sandi
+              </button>
+            </form>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border);">
+              <button id="export-backup-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer"
+                style="background-color: var(--surface-solid); border-color: var(--border);">
+                Export JSON
+              </button>
+              <label class="px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer"
+                style="background-color: var(--surface-solid); border-color: var(--border);">
+                Import JSON
+                <input type="file" id="import-backup-input" accept=".json" class="hidden" />
+              </label>
+              <button id="reset-all-data-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold border border-red-500/40 text-red-400 cursor-pointer ml-auto">
+                Reset All Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="surface-card px-4 py-2.5 rounded-xl text-xs font-semibold border" style="background-color: var(--surface-solid); border-color: var(--accent);">
+      <span id="toast-msg">Tersimpan</span>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. PURE-JS + WEB CRYPTO SHA-256 HASHER (WORKS IN ALL BROWSER / IFRAME MODES)
+       ========================================================================== */
+    const DATA_KEY = "bamiri_portfolio_v5";
+    const HASH_KEY = "bamiri_owner_hash_v5";
+
+    function pureJsSha256(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = "";
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+
+      const hash = [];
+      const k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += "\x80";
+      while ((ascii.length % 64) - 56) ascii += "\x00";
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] = i < 16
+              ? w[i]
+              : (w[i - 16] +
+                  (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                  w[i - 7] +
+                  (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function computeSha256(plainText) {
+      const salted = "ba_vault_2026::" + plainText;
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const encoded = new TextEncoder().encode(salted);
+          const digest = await window.crypto.subtle.digest("SHA-256", encoded);
+          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (_) {}
+      return pureJsSha256(salted);
+    }
+
+    /* ==========================================================================
+       2. NATIVE HIGH-REFRESH STARFIELD & WAVE CANVAS ENGINE (DELTA-TIME NORMALIZED)
+          (Silk Waves + Stars | Cosmic Starfield | Kinetic Rings + Stars)
+       ========================================================================== */
+    class StarfieldBackgroundCanvas {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext("2d", { alpha: false });
+        this.preset = "silk";
+        this.width = 0;
+        this.height = 0;
+        this.dpr = 1;
+        this.time = 0;
+        this.lastFrame = 0;
+        this.paused = false;
+
+        this.pointerX = 0.5;
+        this.pointerY = 0.5;
+        this.targetPX = 0.5;
+        this.targetPY = 0.5;
+        this.scrollRatio = 0;
+
+        this.colors = {
+          bg: "#06080f",
+          wave1: "rgba(56, 189, 248, 0.20)",
+          wave2: "rgba(167, 139, 250, 0.16)",
+          wave3: "rgba(14, 165, 233, 0.12)",
+          starCore: "224, 242, 254",
+          starTint: "167, 139, 250",
+          filament: "rgba(56, 189, 248, 0.22)"
+        };
+
+        this.stars = [];
+        this.shootingStars = [];
+        this.nextMeteorIn = 2.8;
+        this.nodes = [];
+
+        this.resize();
+        this.initEntities();
+        this.bindEvents();
+        requestAnimationFrame((ts) => this.loop(ts));
+      }
+
+      refreshPalette() {
+        const styles = getComputedStyle(document.documentElement);
+        this.colors.bg = styles.getPropertyValue("--canvas-bg").trim() || "#06080f";
+        this.colors.wave1 = styles.getPropertyValue("--wave-1").trim();
+        this.colors.wave2 = styles.getPropertyValue("--wave-2").trim();
+        this.colors.wave3 = styles.getPropertyValue("--wave-3").trim();
+        this.colors.starCore = styles.getPropertyValue("--star-core").trim() || "224, 242, 254";
+        this.colors.starTint = styles.getPropertyValue("--star-tint").trim() || "167, 139, 250";
+        this.colors.filament = styles.getPropertyValue("--filament").trim();
+      }
+
+      setPreset(name) {
+        this.preset = name || "silk";
+      }
+
+      resize() {
+        this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = Math.floor(this.width * this.dpr);
+        this.canvas.height = Math.floor(this.height * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      }
+
+      initEntities() {
+        const isMobile = this.width < 640;
+        const starCount = isMobile ? 68 : 125;
+        const nodeCount = isMobile ? 22 : 36;
+
+        // Multi-depth twinkling stars (3 parallax layers: distant, mid, foreground)
+        this.stars = Array.from({ length: starCount }, (_, idx) => {
+          const depth = idx % 3 === 0 ? 1.0 : idx % 3 === 1 ? 0.55 : 0.25;
+          return {
+            x: Math.random() * this.width,
+            y: Math.random() * this.height,
+            depth,
+            radius: depth === 1.0 ? Math.random() * 1.3 + 0.9 : depth === 0.55 ? Math.random() * 0.9 + 0.55 : Math.random() * 0.65 + 0.35,
+            baseAlpha: depth === 1.0 ? 0.85 : depth === 0.55 ? 0.55 : 0.32,
+            twinkleSpeed: Math.random() * 2.4 + 1.1,
+            phase: Math.random() * Math.PI * 2,
+            driftX: (Math.random() - 0.5) * 4 * depth,
+            driftY: -(Math.random() * 6 + 2) * depth,
+            tinted: Math.random() > 0.72,
+            sparkle: depth === 1.0 && Math.random() > 0.65
+          };
+        });
+
+        this.nodes = Array.from({ length: nodeCount }, () => ({
+          x: Math.random() * this.width,
+          y: Math.random() * this.height,
+          vx: (Math.random() - 0.5) * 22,
+          vy: (Math.random() - 0.5) * 22,
+          r: Math.random() * 1.6 + 1
+        }));
+      }
+
+      spawnShootingStar() {
+        const startX = Math.random() * this.width * 0.85 + this.width * 0.1;
+        const startY = Math.random() * this.height * 0.38;
+        const angle = Math.PI * 0.76 + (Math.random() - 0.5) * 0.18;
+        const speed = 520 + Math.random() * 260;
+        this.shootingStars.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          len: 75 + Math.random() * 55,
+          life: 0,
+          maxLife: 0.65 + Math.random() * 0.35
+        });
+      }
+
+      bindEvents() {
+        window.addEventListener("resize", () => {
+          this.resize();
+          this.initEntities();
+        }, { passive: true });
+
+        window.addEventListener("mousemove", (e) => {
+          this.targetPX = e.clientX / Math.max(1, this.width);
+          this.targetPY = e.clientY / Math.max(1, this.height);
+        }, { passive: true });
+
+        window.addEventListener("touchmove", (e) => {
+          if (e.touches.length) {
+            this.targetPX = e.touches[0].clientX / Math.max(1, this.width);
+            this.targetPY = e.touches[0].clientY / Math.max(1, this.height);
+          }
+        }, { passive: true });
+
+        window.addEventListener("scroll", () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - this.height);
+          this.scrollRatio = window.scrollY / maxScroll;
+        }, { passive: true });
+
+        document.addEventListener("visibilitychange", () => {
+          this.paused = document.hidden;
+          if (!this.paused) {
+            this.lastFrame = performance.now();
+            requestAnimationFrame((ts) => this.loop(ts));
+          }
+        });
+      }
+
+      drawStarLayer(ctx, dt, t, densityMultiplier = 1) {
+        const w = this.width;
+        const h = this.height;
+        const px = (this.pointerX - 0.5) * 42;
+        const py = (this.pointerY - 0.5) * 32 - this.scrollRatio * 55;
+        const count = Math.min(this.stars.length, Math.floor(this.stars.length * densityMultiplier));
+
+        for (let i = 0; i < count; i++) {
+          const s = this.stars[i];
+          s.x += s.driftX * dt;
+          s.y += s.driftY * dt;
+
+          if (s.y < -12) { s.y = h + 12; s.x = Math.random() * w; }
+          if (s.x < -12) s.x = w + 12;
+          if (s.x > w + 12) s.x = -12;
+
+          const drawX = s.x + px * s.depth;
+          const drawY = s.y + py * s.depth;
+          const twinkle = 0.55 + 0.45 * Math.sin(t * s.twinkleSpeed + s.phase);
+          const alpha = Math.min(1, s.baseAlpha * twinkle);
+          const rgb = s.tinted ? this.colors.starTint : this.colors.starCore;
+
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Subtle 4-point cross gleam on bright foreground stars
+          if (s.sparkle && twinkle > 0.78) {
+            const ray = s.radius * 3.4 * twinkle;
+            ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.55).toFixed(3)})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(drawX - ray, drawY);
+            ctx.lineTo(drawX + ray, drawY);
+            ctx.moveTo(drawX, drawY - ray);
+            ctx.lineTo(drawX, drawY + ray);
+            ctx.stroke();
+          }
+        }
+
+        // Occasional subtle shooting stars
+        this.nextMeteorIn -= dt;
+        if (this.nextMeteorIn <= 0) {
+          this.spawnShootingStar();
+          this.nextMeteorIn = 3.5 + Math.random() * 4.5;
+        }
+
+        for (let i = this.shootingStars.length - 1; i >= 0; i--) {
+          const m = this.shootingStars[i];
+          m.life += dt;
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+
+          if (m.life >= m.maxLife) {
+            this.shootingStars.splice(i, 1);
+            continue;
+          }
+
+          const progress = m.life / m.maxLife;
+          const fade = Math.sin(progress * Math.PI) * 0.75;
+          const norm = Math.hypot(m.vx, m.vy) || 1;
+          const tailX = m.x - (m.vx / norm) * m.len;
+          const tailY = m.y - (m.vy / norm) * m.len;
+
+          const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(${this.colors.starCore}, ${fade.toFixed(3)})`);
+          grad.addColorStop(1, "transparent");
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.4;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+        }
+      }
+
+      drawSilkWaves(ctx, dt, t) {
+        const w = this.width;
+        const h = this.height;
+        const pxOffset = (this.pointerX - 0.5) * 65;
+        const pyOffset = (this.pointerY - 0.5) * 50 - this.scrollRatio * 75;
+
+        const g1 = ctx.createRadialGradient(
+          w * 0.24 + pxOffset, h * 0.28 + pyOffset, 10,
+          w * 0.24 + pxOffset, h * 0.28 + pyOffset, Math.max(w, h) * 0.55
+        );
+        g1.addColorStop(0, this.colors.wave1);
+        g1.addColorStop(1, "transparent");
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, w, h);
+
+        const g2 = ctx.createRadialGradient(
+          w * 0.78 - pxOffset * 0.7, h * 0.65 - pyOffset * 0.6, 10,
+          w * 0.78 - pxOffset * 0.7, h * 0.65 - pyOffset * 0.6, Math.max(w, h) * 0.5
+        );
+        g2.addColorStop(0, this.colors.wave2);
+        g2.addColorStop(1, "transparent");
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, w, h);
+
+        const ribbons = [
+          { yBase: h * 0.34, amp: 46, freq: 0.0022, speed: 0.62, color: this.colors.wave1, thickness: 105 },
+          { yBase: h * 0.53, amp: 56, freq: 0.0017, speed: -0.45, color: this.colors.wave2, thickness: 125 },
+          { yBase: h * 0.71, amp: 40, freq: 0.0026, speed: 0.50, color: this.colors.wave3, thickness: 90 }
+        ];
+
+        const step = w < 640 ? 28 : 20;
+        for (let r = 0; r < ribbons.length; r++) {
+          const rb = ribbons[r];
+          ctx.beginPath();
+          for (let x = -20; x <= w + 20; x += step) {
+            const wave =
+              Math.sin(x * rb.freq + t * rb.speed + r) * rb.amp +
+              Math.cos(x * rb.freq * 0.5 - t * rb.speed * 0.7) * (rb.amp * 0.45);
+            const y = rb.yBase + wave + pyOffset * (0.35 + r * 0.15);
+            if (x === -20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.lineWidth = rb.thickness;
+          ctx.lineCap = "round";
+          ctx.strokeStyle = rb.color;
+          ctx.stroke();
+        }
+
+        // Twinkling starfield layered over silk waves
+        this.drawStarLayer(ctx, dt, t, 0.85);
+      }
+
+      drawCosmicStarfield(ctx, dt, t) {
+        const w = this.width;
+        const h = this.height;
+        const mx = this.pointerX * w;
+        const my = this.pointerY * h;
+        const maxDist = w < 640 ? 95 : 130;
+
+        // Soft nebula glow
+        const nebula = ctx.createRadialGradient(mx, my, 12, mx, my, Math.max(w, h) * 0.52);
+        nebula.addColorStop(0, this.colors.wave1);
+        nebula.addColorStop(0.55, this.colors.wave2);
+        nebula.addColorStop(1, "transparent");
+        ctx.fillStyle = nebula;
+        ctx.fillRect(0, 0, w, h);
+
+        // Full density starfield
+        this.drawStarLayer(ctx, dt, t, 1.0);
+
+        // Delicate constellation filaments
+        for (let i = 0; i < this.nodes.length; i++) {
+          const n = this.nodes[i];
+          n.x += n.vx * dt;
+          n.y += n.vy * dt;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+        }
+
+        ctx.lineWidth = 0.9;
+        for (let i = 0; i < this.nodes.length; i++) {
+          const a = this.nodes[i];
+          for (let j = i + 1; j < this.nodes.length; j++) {
+            const b = this.nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < maxDist) {
+              ctx.globalAlpha = (1 - dist / maxDist) * 0.55;
+              ctx.strokeStyle = this.colors.filament;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      drawKineticRings(ctx, dt, t) {
+        const w = this.width;
+        const h = this.height;
+        const cx = w * 0.5 + (this.pointerX - 0.5) * 65;
+        const cy = h * 0.46 + (this.pointerY - 0.5) * 50 - this.scrollRatio * 70;
+        const baseR = Math.min(w, h) * 0.22;
+
+        const flare = ctx.createRadialGradient(cx, cy, 8, cx, cy, baseR * 2.4);
+        flare.addColorStop(0, this.colors.wave1);
+        flare.addColorStop(0.5, this.colors.wave2);
+        flare.addColorStop(1, "transparent");
+        ctx.fillStyle = flare;
+        ctx.fillRect(0, 0, w, h);
+
+        // Background stars
+        this.drawStarLayer(ctx, dt, t, 0.8);
+
+        const rings = [
+          { r: baseR * 0.75, speed: 0.35, dash: [60, 40], width: 1.4, color: this.colors.filament },
+          { r: baseR * 1.25, speed: -0.24, dash: [110, 70], width: 1.1, color: this.colors.filament },
+          { r: baseR * 1.85, speed: 0.16, dash: [150, 90], width: 1.4, color: this.colors.filament },
+          { r: baseR * 2.45, speed: -0.11, dash: [80, 120], width: 1.0, color: this.colors.filament }
+        ];
+
+        for (let i = 0; i < rings.length; i++) {
+          const rg = rings[i];
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * rg.speed + i * 0.8);
+          ctx.setLineDash(rg.dash);
+          ctx.lineWidth = rg.width;
+          ctx.strokeStyle = rg.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, rg.r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = `rgba(${this.colors.starCore}, 0.75)`;
+          ctx.beginPath();
+          ctx.arc(rg.r, 0, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      loop(ts) {
+        if (this.paused) return;
+        // Delta-time normalized to support native 60Hz, 90Hz, 120Hz+ displays seamlessly
+        const dt = Math.min(0.05, Math.max(0.001, (ts - (this.lastFrame || ts)) / 1000));
+        this.lastFrame = ts;
+        this.time += dt;
+
+        const lerp = 1 - Math.pow(0.02, dt);
+        this.pointerX += (this.targetPX - this.pointerX) * lerp;
+        this.pointerY += (this.targetPY - this.pointerY) * lerp;
+
+        const ctx = this.ctx;
+        ctx.fillStyle = this.colors.bg;
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        if (this.preset === "starfield") {
+          this.drawCosmicStarfield(ctx, dt, this.time);
+        } else if (this.preset === "rings") {
+          this.drawKineticRings(ctx, dt, this.time);
+        } else {
+          this.drawSilkWaves(ctx, dt, this.time);
+        }
+
+        requestAnimationFrame((nextTs) => this.loop(nextTs));
+      }
+    }
+
+    /* ==========================================================================
+       3. DEFAULT PORTFOLIO, TIMELINE & GUESTBOOK STATE
+       ========================================================================== */
+    const DEFAULT_STATE = {
+      theme: "obsidian",
+      bgPreset: "silk",
+      profile: {
+        name: "Bamiri Achmad",
+        monogram: "BA",
+        badge: "AVAILABLE FOR COLLABORATION",
+        role: "Creative Web Developer & Frontend Engineer",
+        bio: "Berawal dari rasa penasaran, sekarang menjadi passion. Saya merancang dan membangun antarmuka web modern yang presisi, interaktif, dan responsif—mengubah ide menjadi pengalaman digital yang nyata.",
+        email: "bamiriachmadp@gmail.com",
+        whatsapp: "081558144640",
+        github: "https://github.com/finoratech6",
+        photo: "assets/profile.jpg"
+      },
+      timeline: [
+        {
+          id: "tl-1",
+          period: "2025 — SEKARANG",
+          title: "Creative Web Developer & Frontend Engineer",
+          desc: "Mengembangkan antarmuka web modern, latar belakang interaktif HTML5 Canvas, dan sistem desain responsif mobile-first."
+        },
+        {
+          id: "tl-2",
+          period: "2023 — 2025",
+          title: "Frontend & Web App Builder",
+          desc: "Merancang aplikasi web produktivitas dan utilitas berbasis browser yang ringan dan mandiri."
+        }
+      ],
+      items: [
+        {
+          id: "it-1",
+          category: "Projects",
+          title: "Personal Portfolio — Starfield Edition",
+          summary: "Portofolio web interaktif dengan latar belakang animasi berbintang, fisika kartu ID 3D ayun, dan brankas akun pemilik terenkripsi SHA-256.",
+          tags: ["HTML5 Canvas", "Tailwind CSS", "Spring Physics", "SHA-256"],
+          url: "https://finoratech6.github.io/Personal-Portofolio/"
+        },
+        {
+          id: "it-2",
+          category: "Projects",
+          title: "Finora Keuangan Pribadi",
+          summary: "Aplikasi pencatat arus kas harian mandiri di sisi klien dengan proteksi PIN dan pencadangan data JSON.",
+          tags: ["JavaScript", "LocalStorage", "JSON"],
+          url: "https://finoratech6.github.io/keuangan-pribadi/"
+        },
+        {
+          id: "it-3",
+          category: "Projects",
+          title: "Finoratech Web Portal",
+          summary: "Hub utama rangkaian proyek web dengan tata letak responsif berkecepatan tinggi untuk perangkat mobile maupun desktop.",
+          tags: ["UI/UX", "Responsive", "GitHub Pages"],
+          url: "https://finoratech6.github.io/finoratech/"
+        },
+        {
+          id: "it-4",
+          category: "Certificates",
+          title: "Frontend Web Architecture & Performance",
+          summary: "Sertifikasi perancangan antarmuka web modern, optimasi rendering animasi, dan aksesibilitas lintas perangkat.",
+          tags: ["Web Performance", "Frontend", "2026"],
+          url: ""
+        },
+        {
+          id: "it-5",
+          category: "Certificates",
+          title: "JavaScript Interactive Systems",
+          summary: "Sertifikasi pengembangan logika interaktif sisi klien, HTML5 Canvas, dan arsitektur aplikasi satu halaman.",
+          tags: ["JavaScript ES6+", "Canvas API"],
+          url: ""
+        },
+        {
+          id: "it-6",
+          category: "Tech Stack",
+          title: "HTML5 Canvas & Web Animation",
+          summary: "Rendering visual partikel berbintang dan gelombang cahaya yang adaptif terhadap DPI layar dan hemat daya.",
+          tags: ["Graphics", "Interactive"],
+          url: ""
+        },
+        {
+          id: "it-7",
+          category: "Tech Stack",
+          title: "Tailwind CSS & Modern JavaScript",
+          summary: "Penyusunan tata letak presisi tinggi dengan arsitektur kode bersih dan ringan.",
+          tags: ["UI Engineering", "ES6+"],
+          url: ""
+        },
+        {
+          id: "it-8",
+          category: "Tech Stack",
+          title: "GitHub Pages & Web Cryptography",
+          summary: "Penerapan situs statis mandiri dengan keamanan SHA-256 langsung di sisi klien.",
+          tags: ["Deployment", "Security"],
+          url: ""
+        }
+      ],
+      guestbook: [
+        {
+          id: "gb-1",
+          name: "Raka Pratama",
+          message: "Animasi bintang-bintang di latar belakangnya halus banget di HP dan kartu ID-nya keren!",
+          date: "Hari ini"
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          timeline: Array.isArray(parsed.timeline) ? parsed.timeline : structuredClone(DEFAULT_STATE.timeline),
+          items: Array.isArray(parsed.items) ? parsed.items : structuredClone(DEFAULT_STATE.items),
+          guestbook: Array.isArray(parsed.guestbook) ? parsed.guestbook : structuredClone(DEFAULT_STATE.guestbook)
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let activeTab = "Projects";
+
+    function saveState() {
+      try {
+        localStorage.setItem(DATA_KEY, JSON.stringify(state));
+      } catch {
+        showToast("Penyimpanan lokal penuh");
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      t.classList.remove("opacity-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add("opacity-0"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function formatWaLink(phone, text = "") {
+      const digits = (phone || "").replace(/\D/g, "");
+      const intl = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
+      return `https://wa.me/${intl}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+    }
+
+    /* ==========================================================================
+       4. HIGH-REFRESH SLEEP-OPTIMIZED 3D LANYARD ID CARD SPRING PHYSICS
+       ========================================================================== */
+    class LanyardSpringCard {
+      constructor(pendulum, card) {
+        this.pendulum = pendulum;
+        this.card = card;
+        this.rx = 0; this.vx = 0; this.tx = 0;
+        this.ry = 0; this.vy = 0; this.ty = 0;
+        this.rz = 0; this.vz = 0; this.tz = 0;
+        this.dragging = false;
+        this.running = false;
+        this.lastTs = 0;
+        this.sx = 0;
+        this.sy = 0;
+        this.bind();
+      }
+
+      wake() {
+        if (!this.running) {
+          this.running = true;
+          this.lastTs = performance.now();
+          requestAnimationFrame((ts) => this.step(ts));
+        }
+      }
+
+      bind() {
+        this.card.addEventListener("mousemove", (e) => {
+          if (this.dragging) return;
+          const r = this.card.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          this.tx = -ny * 18;
+          this.ty = nx * 20;
+          this.tz = -nx * 5;
+          this.wake();
+        });
+
+        this.card.addEventListener("mouseleave", () => {
+          if (this.dragging) return;
+          this.tx = 0; this.ty = 0; this.tz = 0;
+          this.wake();
+        });
+
+        const onDown = (x, y) => {
+          this.dragging = true;
+          this.sx = x;
+          this.sy = y;
+          this.wake();
+        };
+
+        const onMove = (x, y) => {
+          if (!this.dragging) return;
+          const dx = Math.max(-130, Math.min(130, x - this.sx));
+          const dy = Math.max(-130, Math.min(130, y - this.sy));
+          this.ty = dx * 0.24;
+          this.tx = -dy * 0.18;
+          this.tz = -dx * 0.11;
+          this.wake();
+        };
+
+        const onUp = () => {
+          if (!this.dragging) return;
+          this.dragging = false;
+          this.tx = 0; this.ty = 0; this.tz = 0;
+          this.wake();
+        };
+
+        this.card.addEventListener("mousedown", (e) => onDown(e.clientX, e.clientY));
+        window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+        window.addEventListener("mouseup", onUp);
+
+        this.card.addEventListener("touchstart", (e) => {
+          if (e.touches.length) onDown(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        this.card.addEventListener("touchmove", (e) => {
+          if (e.touches.length) onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        this.card.addEventListener("touchend", onUp);
+      }
+
+      step(ts) {
+        // Delta-time normalization so spring stiffness feels identical at 60Hz and 120Hz
+        const dt = Math.min(0.05, Math.max(0.001, (ts - (this.lastTs || ts)) / 1000));
+        this.lastTs = ts;
+        const scale = dt * 60;
+
+        const k = 0.095 * scale;
+        const damp = Math.pow(0.83, scale);
+
+        this.vx = (this.vx + (this.tx - this.rx) * k) * damp;
+        this.vy = (this.vy + (this.ty - this.ry) * k) * damp;
+        this.vz = (this.vz + (this.tz - this.rz) * k) * damp;
+
+        this.rx += this.vx * scale;
+        this.ry += this.vy * scale;
+        this.rz += this.vz * scale;
+
+        this.pendulum.style.transform = `rotate3d(0, 0, 1, ${this.rz.toFixed(2)}deg)`;
+        this.card.style.transform = `rotate3d(1, 0, 0, ${this.rx.toFixed(2)}deg) rotate3d(0, 1, 0, ${this.ry.toFixed(2)}deg)`;
+
+        const atRest =
+          !this.dragging &&
+          Math.abs(this.vx) < 0.01 &&
+          Math.abs(this.vy) < 0.01 &&
+          Math.abs(this.vz) < 0.01 &&
+          Math.abs(this.tx - this.rx) < 0.05 &&
+          Math.abs(this.ty - this.ry) < 0.05 &&
+          Math.abs(this.tz - this.rz) < 0.05;
+
+        if (atRest) {
+          this.running = false;
+          return;
+        }
+        requestAnimationFrame((nextTs) => this.step(nextTs));
+      }
+    }
+
+    /* ==========================================================================
+       5. ANTIGRAVITY (ZERO-G) PHYSICS ENGINE (DELTA-TIME NORMALIZED)
+       ========================================================================== */
+    class AntigravityEngine {
+      constructor() {
+        this.active = false;
+        this.bodies = [];
+        this.raf = null;
+        this.lastTs = 0;
+      }
+
+      toggle() {
+        this.active ? this.stop() : this.start();
+        return this.active;
+      }
+
+      resetPositions() {
+        for (const b of this.bodies) {
+          b.x = 0; b.y = 0; b.rot = 0;
+          b.vx = (Math.random() - 0.5) * 45;
+          b.vy = -Math.random() * 35 - 10;
+        }
+      }
+
+      start() {
+        if (this.active) return;
+        this.active = true;
+        this.lastTs = performance.now();
+        document.body.classList.add("zero-g-mode");
+
+        this.bodies = Array.from(document.querySelectorAll(".float-node")).map((el) => {
+          const b = {
+            el, x: 0, y: 0,
+            vx: (Math.random() - 0.5) * 55,
+            vy: -Math.random() * 40 - 15,
+            rot: (Math.random() - 0.5) * 3,
+            vrot: (Math.random() - 0.5) * 8,
+            drag: false, lx: 0, ly: 0
+          };
+
+          const down = (cx, cy) => {
+            if (!this.active) return;
+            b.drag = true; b.lx = cx; b.ly = cy; b.vx = 0; b.vy = 0;
+          };
+          const move = (cx, cy) => {
+            if (!b.drag || !this.active) return;
+            const dx = cx - b.lx, dy = cy - b.ly;
+            b.x += dx; b.y += dy;
+            b.vx = dx * 20; b.vy = dy * 20;
+            b.lx = cx; b.ly = cy;
+          };
+          const up = () => { b.drag = false; };
+
+          el.addEventListener("mousedown", (e) => { e.preventDefault(); down(e.clientX, e.clientY); });
+          window.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+          window.addEventListener("mouseup", up);
+          el.addEventListener("touchstart", (e) => { if (e.touches.length) down(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+          window.addEventListener("touchmove", (e) => { if (e.touches.length) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+          window.addEventListener("touchend", up);
+
+          return b;
+        });
+
+        const loop = (ts) => {
+          if (!this.active) return;
+          const dt = Math.min(0.05, Math.max(0.001, (ts - (this.lastTs || ts)) / 1000));
+          this.lastTs = ts;
+          const dragFactor = Math.pow(0.75, dt);
+
+          for (const b of this.bodies) {
+            if (!b.drag) {
+              b.x += b.vx * dt;
+              b.y += b.vy * dt;
+              b.rot += b.vrot * dt;
+              if (b.x > 65 || b.x < -65) { b.vx *= -0.88; b.x = Math.max(-65, Math.min(65, b.x)); }
+              if (b.y > 42 || b.y < -55) { b.vy *= -0.88; b.y = Math.max(-55, Math.min(42, b.y)); }
+              if (b.rot > 10 || b.rot < -10) b.vrot *= -0.9;
+              b.vx *= dragFactor;
+              b.vy *= dragFactor;
+            }
+            b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.rot.toFixed(1)}deg)`;
+          }
+          this.raf = requestAnimationFrame(loop);
+        };
+        this.raf = requestAnimationFrame(loop);
+      }
+
+      stop() {
+        this.active = false;
+        cancelAnimationFrame(this.raf);
+        document.body.classList.remove("zero-g-mode");
+        for (const b of this.bodies) {
+          b.el.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+          b.el.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+          setTimeout(() => { b.el.style.transition = ""; }, 460);
+        }
+        this.bodies = [];
+      }
+    }
+
+    /* ==========================================================================
+       6. UI RENDERERS & SLIDING PILL HELPERS
+       ========================================================================== */
+    let bgCanvasEngine = null;
+    const zeroGEngine = new AntigravityEngine();
+
+    function applyThemeAndBg() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.querySelectorAll(".theme-opt").forEach((btn) => {
+        btn.style.borderColor = btn.dataset.theme === state.theme ? "var(--accent)" : "var(--border)";
+      });
+      document.querySelectorAll(".bg-preset-opt").forEach((btn) => {
+        btn.style.borderColor = btn.dataset.bg === state.bgPreset ? "var(--accent)" : "var(--border)";
+        btn.style.color = btn.dataset.bg === state.bgPreset ? "var(--accent)" : "var(--text)";
+      });
+      if (bgCanvasEngine) {
+        bgCanvasEngine.setPreset(state.bgPreset);
+        bgCanvasEngine.refreshPalette();
+      }
+    }
+
+    function movePill(pill, target, container) {
+      if (!pill || !target || !container) return;
+      const cRect = container.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+      pill.style.width = `${tRect.width}px`;
+      pill.style.transform = `translate3d(${tRect.left - cRect.left}px, 0, 0)`;
+      pill.style.opacity = "1";
+    }
+
+    function renderProfile() {
+      const p = state.profile;
+
+      document.title = `${p.name} — ${p.role}`;
+      document.getElementById("nav-monogram-text").textContent = p.monogram || "BA";
+      document.getElementById("hero-badge").textContent = p.badge;
+      document.getElementById("hero-name").textContent = p.name;
+      document.getElementById("hero-role").textContent = p.role;
+      document.getElementById("hero-bio").textContent = p.bio;
+
+      document.getElementById("hero-email-text").textContent = p.email;
+      document.getElementById("hero-wa-text").textContent = p.whatsapp;
+      document.getElementById("hero-wa-cta").href = formatWaLink(p.whatsapp, `Halo ${p.name}, saya tertarik untuk berkolaborasi!`);
+      document.getElementById("hero-github-link").href = p.github || "https://github.com/finoratech6";
+
+      document.getElementById("card-wa-display").textContent = p.whatsapp;
+      document.getElementById("open-wa-card-link").href = formatWaLink(p.whatsapp);
+      document.getElementById("card-email-display").textContent = p.email;
+      document.getElementById("open-email-card-link").href = `mailto:${p.email}`;
+
+      document.getElementById("footer-name").textContent = p.name;
+      document.getElementById("footer-email").textContent = p.email;
+      document.getElementById("footer-wa").textContent = p.whatsapp;
+
+      // ID Card
+      document.getElementById("card-name-text").textContent = p.name.toUpperCase();
+      document.getElementById("card-role-text").textContent = p.role;
+      document.getElementById("fallback-name").textContent = p.name;
+      document.getElementById("card-serial-text").textContent = `ID: #${(p.monogram || "BA").toUpperCase()}-2026`;
+
+      const img = document.getElementById("id-photo-img");
+      const fb = document.getElementById("id-photo-fallback");
+      img.style.display = "block";
+      fb.style.display = "none";
+      img.src = p.photo || "assets/profile.jpg";
+
+      // Dynamically calculated counters from real items
+      const projCount = state.items.filter((i) => i.category === "Projects").length;
+      const certCount = state.items.filter((i) => i.category === "Certificates").length;
+      const stackCount = state.items.filter((i) => i.category === "Tech Stack").length;
+
+      document.getElementById("stat-projects").textContent = projCount;
+      document.getElementById("stat-certs").textContent = certCount;
+      document.getElementById("stat-stack").textContent = stackCount;
+
+      // Sync Vault Form Inputs
+      document.getElementById("edit-name").value = p.name;
+      document.getElementById("edit-monogram").value = p.monogram;
+      document.getElementById("edit-role").value = p.role;
+      document.getElementById("edit-badge").value = p.badge;
+      document.getElementById("edit-bio").value = p.bio;
+      document.getElementById("edit-email").value = p.email;
+      document.getElementById("edit-wa").value = p.whatsapp;
+      document.getElementById("edit-github").value = p.github || "";
+      document.getElementById("edit-photo-url").value = (p.photo && !p.photo.startsWith("data:")) ? p.photo : "";
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById("timeline-list");
+      container.innerHTML = state.timeline.map((t) => `
+        <div class="relative">
+          <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
+          <div class="font-mono-tech text-[10px] tracking-wider" style="color: var(--accent);">${escapeHtml(t.period)}</div>
+          <h4 class="font-display text-sm font-bold mt-0.5">${escapeHtml(t.title)}</h4>
+          <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-muted);">${escapeHtml(t.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderPortfolioTab(tab = "Projects") {
+      activeTab = tab;
+      const bar = document.getElementById("cat-bar");
+      const pill = document.getElementById("cat-pill");
+
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        const active = btn.dataset.cat === tab;
+        btn.style.color = active ? "var(--accent-ink)" : "var(--text-muted)";
+        if (active) movePill(pill, btn, bar);
+      });
+
+      const list = state.items.filter((i) => i.category === tab);
+      const grid = document.getElementById("projects-grid");
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-2xl p-8 text-center text-xs" style="color: var(--text-muted);">Belum ada item pada tab ${escapeHtml(tab)}.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item) => `
+        <article class="surface-card surface-interactive rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider" style="color: var(--accent);">${escapeHtml(item.category)}</span>
+            <h3 class="font-display text-base font-bold mt-1 mb-2">${escapeHtml(item.title)}</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--text-muted);">${escapeHtml(item.summary)}</p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-3.5">
+              ${(item.tags || []).map((t) => `<span class="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border); color: var(--text-muted);">${escapeHtml(t)}</span>`).join("")}
+            </div>
+            <button type="button" data-item-id="${escapeHtml(item.id)}"
+              class="w-full py-2 px-4 rounded-xl text-xs font-semibold border cursor-pointer hover:opacity-85"
+              style="background-color: var(--bg-elevated); border-color: var(--border);">
+              Details
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderGuestbook() {
+      const list = document.getElementById("guestbook-list");
+      document.getElementById("guestbook-count").textContent = `${state.guestbook.length} Pesan`;
+      if (!state.guestbook.length) {
+        list.innerHTML = `<p class="text-xs text-center py-6" style="color: var(--text-muted);">Jadilah pengunjung pertama yang meninggalkan pesan.</p>`;
+        return;
+      }
+      list.innerHTML = state.guestbook.map((g) => `
+        <div class="p-3 rounded-xl border text-xs space-y-1" style="background-color: var(--bg-elevated); border-color: var(--border);">
+          <div class="flex items-center justify-between">
+            <strong class="font-display text-xs" style="color: var(--accent);">${escapeHtml(g.name)}</strong>
+            <span class="font-mono-tech text-[10px]" style="color: var(--text-muted);">${escapeHtml(g.date || "Baru saja")}</span>
+          </div>
+          <p class="leading-relaxed" style="color: var(--text);">${escapeHtml(g.message)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderOwnerLists() {
+      document.getElementById("owner-timeline-list").innerHTML = state.timeline.map((t) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs" style="background-color: var(--surface-solid); border-color: var(--border);">
+          <div class="min-w-0">
+            <span class="font-mono-tech text-[10px]" style="color: var(--accent);">${escapeHtml(t.period)}</span>
+            <span class="font-semibold ml-1.5 truncate">${escapeHtml(t.title)}</span>
+          </div>
+          <button type="button" data-del-tl="${escapeHtml(t.id)}" class="text-[11px] text-red-400 hover:underline shrink-0 cursor-pointer">
+            Hapus
+          </button>
+        </div>
+      `).join("");
+
+      document.getElementById("owner-projects-list").innerHTML = state.items.map((item) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs" style="background-color: var(--surface-solid); border-color: var(--border);">
+          <div class="min-w-0">
+            <span class="font-mono-tech text-[10px]" style="color: var(--accent);">[${escapeHtml(item.category)}]</span>
+            <span class="font-semibold ml-1 truncate">${escapeHtml(item.title)}</span>
+          </div>
+          <button type="button" data-del-item="${escapeHtml(item.id)}" class="text-[11px] text-red-400 hover:underline shrink-0 cursor-pointer">
+            Hapus
+          </button>
+        </div>
+      `).join("");
+    }
+
+    /* ==========================================================================
+       7. STEALTH OWNER VAULT CONTROLLER (AUTO-LOCK & 5-ATTEMPT COOLDOWN)
+       ========================================================================== */
+    let wrongAttempts = 0;
+    let lockCooldownUntil = 0;
+
+    function openVault() {
+      document.getElementById("settings-modal").classList.add("hidden");
+      document.getElementById("settings-modal").classList.remove("flex");
+
+      const vault = document.getElementById("vault-modal");
+      const configured = Boolean(localStorage.getItem(HASH_KEY));
+
+      document.getElementById("vault-setup-view").classList.toggle("hidden", configured);
+      document.getElementById("vault-login-view").classList.toggle("hidden", !configured);
+      document.getElementById("vault-dashboard-view").classList.add("hidden");
+      document.getElementById("forgot-confirm-box").classList.add("hidden");
+      document.getElementById("login-error").classList.add("hidden");
+      document.getElementById("setup-error").classList.add("hidden");
+
+      vault.classList.remove("hidden");
+      vault.classList.add("flex");
+    }
+
+    function closeVault() {
+      const vault = document.getElementById("vault-modal");
+      vault.classList.add("hidden");
+      vault.classList.remove("flex");
+      document.getElementById("vault-dashboard-view").classList.add("hidden");
+      document.getElementById("login-pass-input").value = "";
+      document.getElementById("setup-pass-1").value = "";
+      document.getElementById("setup-pass-2").value = "";
+    }
+
+    function showVaultDashboard() {
+      document.getElementById("vault-setup-view").classList.add("hidden");
+      document.getElementById("vault-login-view").classList.add("hidden");
+      document.getElementById("vault-dashboard-view").classList.remove("hidden");
+      renderProfile();
+      renderOwnerLists();
+    }
+
+    /* ==========================================================================
+       8. INITIALIZE APPLICATION
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Initialize High-Refresh Starfield & Wave Canvas
+      bgCanvasEngine = new StarfieldBackgroundCanvas(document.getElementById("bg-canvas"));
+      applyThemeAndBg();
+
+      // 2. Fast Percentage Preloader
+      const preloader = document.getElementById("preloader");
+      const preBar = document.getElementById("preloader-bar");
+      const prePct = document.getElementById("preloader-pct");
+      let pct = 0;
+      const preTimer = setInterval(() => {
+        pct += 17;
+        if (pct >= 100) {
+          pct = 100;
+          clearInterval(preTimer);
+          setTimeout(() => preloader.classList.add("done"), 130);
+        }
+        preBar.style.width = `${pct}%`;
+        prePct.textContent = `${pct}%`;
+      }, 60);
+
+      // 3. Render Initial Content
+      renderProfile();
+      renderTimeline();
+      renderPortfolioTab("Projects");
+      renderGuestbook();
+      renderOwnerLists();
+
+      // 4. Initialize 3D Lanyard Spring Physics
+      new LanyardSpringCard(
+        document.getElementById("lanyard-pendulum"),
+        document.getElementById("id-card-body")
+      );
+
+      // 5. Scroll Reveal & Stat Counter Animation
+      let statsAnimated = false;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            if (!statsAnimated && entry.target.querySelector(".stat-counter")) {
+              statsAnimated = true;
+              document.querySelectorAll(".stat-counter").forEach((el) => {
+                const targetNum = parseInt(el.textContent.trim(), 10);
+                if (!isNaN(targetNum) && targetNum > 0) {
+                  let cur = 0;
+                  const step = Math.max(1, Math.ceil(targetNum / 16));
+                  const t = setInterval(() => {
+                    cur += step;
+                    if (cur >= targetNum) {
+                      cur = targetNum;
+                      clearInterval(t);
+                    }
+                    el.textContent = String(cur);
+                  }, 32);
+                }
+              });
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal-item").forEach((el) => observer.observe(el));
+
+      // 6. Top Navbar Active Pill Scroll Spy
+      const navWrap = document.getElementById("main-nav");
+      const navPill = document.getElementById("main-nav-pill");
+      const navItems = document.querySelectorAll(".nav-item");
+      const sections = document.querySelectorAll("section[id]");
+
+      function syncNavPill() {
+        let current = "home";
+        sections.forEach((s) => {
+          if (window.scrollY >= s.offsetTop - 200) current = s.id;
+        });
+        navItems.forEach((item) => {
+          const active = item.dataset.sec === current;
+          item.style.color = active ? "var(--accent-ink)" : "var(--text-muted)";
+          if (active) movePill(navPill, item, navWrap);
+        });
+      }
+      syncNavPill();
+      window.addEventListener("scroll", syncNavPill, { passive: true });
+      window.addEventListener("resize", () => {
+        syncNavPill();
+        const activeTabBtn = document.querySelector(`.cat-btn[data-cat="${activeTab}"]`);
+        if (activeTabBtn) movePill(document.getElementById("cat-pill"), activeTabBtn, document.getElementById("cat-bar"));
+      });
+
+      // 7. Portfolio Tabs & Detail Modal (Hides Link Button If No Real URL Exists)
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => renderPortfolioTab(btn.dataset.cat));
+      });
+
+      const projModal = document.getElementById("project-modal");
+      document.getElementById("projects-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-item-id]");
+        if (!btn) return;
+        const item = state.items.find((x) => x.id === btn.dataset.itemId);
+        if (!item) return;
+
+        document.getElementById("pm-cat").textContent = item.category;
+        document.getElementById("pm-title").textContent = item.title;
+        document.getElementById("pm-summary").textContent = item.summary;
+        document.getElementById("pm-tags").innerHTML = (item.tags || []).map((t) =>
+          `<span class="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border);">${escapeHtml(t)}</span>`
+        ).join("");
+
+        const link = document.getElementById("pm-url");
+        const hasValidUrl = Boolean(item.url && item.url.trim() !== "" && item.url.trim() !== "#");
+        link.href = hasValidUrl ? item.url : "";
+        link.style.display = hasValidUrl ? "flex" : "none";
+
+        projModal.classList.remove("hidden");
+        projModal.classList.add("flex");
+      });
+
+      const closeProjModal = () => {
+        projModal.classList.add("hidden");
+        projModal.classList.remove("flex");
+      };
+      document.getElementById("close-project-modal").addEventListener("click", closeProjModal);
+      projModal.addEventListener("click", (e) => { if (e.target === projModal) closeProjModal(); });
+
+      // 8. One-Click Copy Contact & Direct Message Form
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`${label} disalin`));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast(`${label} disalin`);
+        }
+      }
+
+      document.getElementById("hero-copy-email").addEventListener("click", () => copyText(state.profile.email, "Alamat Email"));
+      document.getElementById("hero-copy-wa").addEventListener("click", () => copyText(state.profile.whatsapp, "Nomor WhatsApp"));
+      document.getElementById("copy-wa-btn").addEventListener("click", () => copyText(state.profile.whatsapp, "Nomor WhatsApp"));
+      document.getElementById("copy-email-btn").addEventListener("click", () => copyText(state.profile.email, "Alamat Email"));
+
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("msg-sender-name").value.trim();
+        const body = document.getElementById("msg-sender-body").value.trim();
+        const via = e.submitter?.dataset.via || "wa";
+
+        if (via === "wa") {
+          const msg = `Halo ${state.profile.name}, saya ${name}.\n\n${body}`;
+          window.open(formatWaLink(state.profile.whatsapp, msg), "_blank", "noopener");
+        } else {
+          window.location.href = `mailto:${state.profile.email}?subject=${encodeURIComponent("Portofolio — " + name)}&body=${encodeURIComponent(`Halo ${state.profile.name},\n\n${body}\n\nSalam,\n${name}`)}`;
+        }
+      });
+
+      // 9. Guestbook Form
+      document.getElementById("guestbook-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("gb-name").value.trim();
+        const message = document.getElementById("gb-message").value.trim();
+        if (!name || !message) return;
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+        state.guestbook.unshift({ id: "gb-" + Date.now(), name, message, date: dateStr });
+        saveState();
+        renderGuestbook();
+        e.target.reset();
+        showToast("Komentar ditambahkan");
+      });
+
+      // 10. Settings Modal Controls
+      const settingsModal = document.getElementById("settings-modal");
+      document.getElementById("open-settings-btn").addEventListener("click", () => {
+        settingsModal.classList.remove("hidden");
+        settingsModal.classList.add("flex");
+      });
+      const closeSettings = () => {
+        settingsModal.classList.add("hidden");
+        settingsModal.classList.remove("flex");
+      };
+      document.getElementById("close-settings-modal").addEventListener("click", closeSettings);
+      settingsModal.addEventListener("click", (e) => { if (e.target === settingsModal) closeSettings(); });
+
+      document.querySelectorAll(".theme-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.theme = btn.dataset.theme;
+          saveState();
+          applyThemeAndBg();
+        });
+      });
+
+      document.querySelectorAll(".bg-preset-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.bgPreset = btn.dataset.bg;
+          saveState();
+          applyThemeAndBg();
+        });
+      });
+
+      const resetZeroGBtn = document.getElementById("reset-zerog-pos-btn");
+      document.getElementById("toggle-zerog-btn").addEventListener("click", (e) => {
+        const isOn = zeroGEngine.toggle();
+        e.target.textContent = isOn ? "On" : "Off";
+        e.target.style.backgroundColor = isOn ? "var(--accent)" : "var(--surface-solid)";
+        e.target.style.color = isOn ? "var(--accent-ink)" : "var(--text)";
+        resetZeroGBtn.classList.toggle("hidden", !isOn);
+      });
+
+      resetZeroGBtn.addEventListener("click", () => {
+        zeroGEngine.resetPositions();
+        showToast("Posisi elemen direset");
+      });
+
+      // 11. Secret Owner Vault Triggers (5x Monogram Tap within 2.5s OR Subtle Lock Icon)
+      let monoTaps = 0;
+      let monoTimer = null;
+      document.getElementById("monogram-trigger").addEventListener("click", () => {
+        monoTaps++;
+        clearTimeout(monoTimer);
+        if (monoTaps >= 5) {
+          monoTaps = 0;
+          openVault();
+        } else {
+          monoTimer = setTimeout(() => { monoTaps = 0; }, 2500);
+        }
+      });
+
+      document.getElementById("stealth-vault-btn").addEventListener("click", openVault);
+      document.getElementById("close-vault-btn").addEventListener("click", closeVault);
+      document.getElementById("manual-lock-btn").addEventListener("click", () => {
+        closeVault();
+        showToast("Brankas dikunci");
+      });
+      document.getElementById("vault-modal").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("vault-modal")) closeVault();
+      });
+
+      // First-Time Custom Password/PIN Setup
+      document.getElementById("vault-setup-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const p1 = document.getElementById("setup-pass-1").value;
+        const p2 = document.getElementById("setup-pass-2").value;
+        const err = document.getElementById("setup-error");
+
+        if (p1.length < 4) {
+          err.textContent = "Sandi / PIN minimal 4 karakter.";
+          err.classList.remove("hidden");
+          return;
+        }
+        if (p1 !== p2) {
+          err.textContent = "Konfirmasi sandi / PIN tidak cocok.";
+          err.classList.remove("hidden");
+          return;
+        }
+
+        const hash = await computeSha256(p1);
+        localStorage.setItem(HASH_KEY, hash);
+        err.classList.add("hidden");
+        showVaultDashboard();
+        showToast("Sandi pemilik tersimpan");
+      });
+
+      // Login Verification with Brute-Force Cooldown
+      document.getElementById("vault-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("login-error");
+        const now = Date.now();
+
+        if (now < lockCooldownUntil) {
+          const sec = Math.ceil((lockCooldownUntil - now) / 1000);
+          err.textContent = `Terlalu banyak percobaan salah. Tunggu ${sec} detik.`;
+          err.classList.remove("hidden");
+          return;
+        }
+
+        const attempt = document.getElementById("login-pass-input").value;
+        const storedHash = localStorage.getItem(HASH_KEY);
+        const attemptHash = await computeSha256(attempt);
+
+        if (attemptHash === storedHash) {
+          wrongAttempts = 0;
+          err.classList.add("hidden");
+          document.getElementById("login-pass-input").value = "";
+          showVaultDashboard();
+          showToast("Akses pemilik dibuka");
+        } else {
+          wrongAttempts++;
+          if (wrongAttempts >= 5) {
+            lockCooldownUntil = Date.now() + 30000;
+            wrongAttempts = 0;
+            err.textContent = "5x salah. Terkunci selama 30 detik.";
+          } else {
+            err.textContent = `Sandi / PIN salah (${wrongAttempts}/5).`;
+          }
+          err.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("forgot-reset-trigger").addEventListener("click", () => {
+        document.getElementById("forgot-confirm-box").classList.toggle("hidden");
+      });
+
+      document.getElementById("confirm-factory-reset").addEventListener("click", () => {
+        localStorage.removeItem(HASH_KEY);
+        localStorage.removeItem(DATA_KEY);
+        state = structuredClone(DEFAULT_STATE);
+        applyThemeAndBg();
+        renderProfile();
+        renderTimeline();
+        renderPortfolioTab("Projects");
+        renderGuestbook();
+        openVault();
+        showToast("Data lokal direset");
+      });
+
+      // Offscreen Canvas Image Compression (Max 360x360 JPEG)
+      document.getElementById("edit-photo-file").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxDim = 360;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            state.profile.photo = canvas.toDataURL("image/jpeg", 0.82);
+            saveState();
+            renderProfile();
+            showToast("Foto profil dikompresi & diperbarui");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("remove-photo-btn").addEventListener("click", () => {
+        state.profile.photo = "assets/profile.jpg";
+        saveState();
+        renderProfile();
+        showToast("Foto direset ke assets/profile.jpg");
+      });
+
+      // Save Profile & Contact Edits
+      document.getElementById("save-account-profile-btn").addEventListener("click", () => {
+        state.profile.name = document.getElementById("edit-name").value.trim() || "Bamiri Achmad";
+        state.profile.monogram = (document.getElementById("edit-monogram").value.trim() || "BA").toUpperCase();
+        state.profile.role = document.getElementById("edit-role").value.trim();
+        state.profile.badge = document.getElementById("edit-badge").value.trim();
+        state.profile.bio = document.getElementById("edit-bio").value.trim();
+        state.profile.email = document.getElementById("edit-email").value.trim();
+        state.profile.whatsapp = document.getElementById("edit-wa").value.trim();
+        state.profile.github = document.getElementById("edit-github").value.trim() || "https://github.com/finoratech6";
+
+        const customUrl = document.getElementById("edit-photo-url").value.trim();
+        if (customUrl) state.profile.photo = customUrl;
+
+        saveState();
+        renderProfile();
+        showToast("Profil & kontak disimpan");
+      });
+
+      // Add & Delete Timeline Items
+      document.getElementById("add-timeline-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.timeline.unshift({
+          id: "tl-" + Date.now(),
+          period: document.getElementById("tl-period").value.trim(),
+          title: document.getElementById("tl-title").value.trim(),
+          desc: document.getElementById("tl-desc").value.trim()
+        });
+        saveState();
+        renderTimeline();
+        renderOwnerLists();
+        e.target.reset();
+        showToast("Linimasa ditambahkan");
+      });
+
+      document.getElementById("owner-timeline-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-tl]");
+        if (!btn) return;
+        state.timeline = state.timeline.filter((t) => t.id !== btn.dataset.delTl);
+        saveState();
+        renderTimeline();
+        renderOwnerLists();
+        showToast("Linimasa dihapus");
+      });
+
+      // Add & Delete Portfolio Items
+      document.getElementById("add-project-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cat = document.getElementById("np-cat").value;
+        state.items.unshift({
+          id: "it-" + Date.now(),
+          category: cat,
+          title: document.getElementById("np-title").value.trim(),
+          summary: document.getElementById("np-summary").value.trim(),
+          tags: document.getElementById("np-tags").value.split(",").map((s) => s.trim()).filter(Boolean),
+          url: document.getElementById("np-url").value.trim()
+        });
+        saveState();
+        renderProfile();
+        renderPortfolioTab(cat);
+        renderOwnerLists();
+        e.target.reset();
+        showToast("Item baru ditambahkan");
+      });
+
+      document.getElementById("owner-projects-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-item]");
+        if (!btn) return;
+        state.items = state.items.filter((i) => i.id !== btn.dataset.delItem);
+        saveState();
+        renderProfile();
+        renderPortfolioTab(activeTab);
+        renderOwnerLists();
+        showToast("Item dihapus");
+      });
+
+      // Change Owner Password/PIN
+      document.getElementById("change-pass-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const np = document.getElementById("new-owner-pass").value;
+        if (np.length < 4) return;
+        const hash = await computeSha256(np);
+        localStorage.setItem(HASH_KEY, hash);
+        e.target.reset();
+        showToast("Sandi / PIN diperbarui");
+      });
+
+      // Export, Import & Reset All Data
+      document.getElementById("export-backup-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "bamiri-achmad-portfolio.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Cadangan JSON diunduh");
+      });
+
+      document.getElementById("import-backup-input").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            state = { ...structuredClone(DEFAULT_STATE), ...imported };
+            saveState();
+            applyThemeAndBg();
+            renderProfile();
+            renderTimeline();
+            renderPortfolioTab("Projects");
+            renderGuestbook();
+            renderOwnerLists();
+            showToast("Data JSON berhasil dipulihkan");
+          } catch {
+            showToast("Format JSON tidak valid");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("reset-all-data-btn").addEventListener("click", () => {
+        localStorage.removeItem(DATA_KEY);
+        state = structuredClone(DEFAULT_STATE);
+        applyThemeAndBg();
+        renderProfile();
+        renderTimeline();
+        renderPortfolioTab("Projects");
+        renderGuestbook();
+        renderOwnerLists();
+        showToast("Seluruh konten dikembalikan ke bawaan");
+      });
+    });
+  </script>
 </body>
 </html>
