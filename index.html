@@ -348,19 +348,34 @@
 
               <!-- Profile Photo Frame with BA Monogram Fallback -->
               <div class="relative w-32 h-36 mx-auto rounded-2xl overflow-hidden mb-4 flex items-center justify-center surface-inset" style="border-color: var(--border-strong);">
-                <img id="card-photo" src="assets/profile.jpg" alt="Bamiri Achmad" class="w-full h-full object-cover" />
-                <div id="card-photo-fallback" class="hidden w-full h-full flex-col items-center justify-center font-display font-bold text-3xl tracking-tight" style="background-color: var(--surface-2); color: var(--accent);">
+                <img id="card-photo" alt="Bamiri Achmad" class="hidden w-full h-full object-cover" />
+                <div id="card-photo-fallback" class="flex w-full h-full flex-col items-center justify-center font-display font-bold text-3xl tracking-tight" style="background-color: var(--surface-2); color: var(--accent);">
                   <span id="fallback-initials">BA</span>
-                  <span class="font-mono-tech text-[9px] font-normal mt-1" style="color: var(--text-muted);">PROFILE</span>
+                  <span class="font-mono-tech text-[9px] font-normal mt-1" style="color: var(--text-muted);">NO PHOTO</span>
                 </div>
               </div>
-
-              <!-- Holder Identity -->
-              <div class="text-center space-y-1 mb-4">
-                <p class="font-mono-tech text-[10px] tracking-[0.2em] uppercase" style="color: var(--accent);">CREATIVE ENGINEER</p>
-                <h2 id="card-name" class="font-display text-lg font-bold tracking-tight uppercase">BAMIRI ACHMAD</h2>
-                <p id="card-subrole" class="text-xs" style="color: var(--text-muted);">Frontend &amp; Interactive Web</p>
+          <!-- Profile Photo Upload (Direct Embedded Base64 Data URL 400x400) -->
+          <div class="surface-inset rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="vp-photo-file" class="block font-mono-tech text-[10px] uppercase tracking-wider" style="color: var(--accent);">
+                Foto Profil Kartu ID (Upload Langsung Tanpa File Terpisah)
+              </label>
+              <button id="vp-photo-clear" type="button" class="font-mono-tech text-[10px] text-rose-400 hover:underline cursor-pointer">
+                Hapus Foto
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 surface-card flex items-center justify-center">
+                <img id="vp-photo-preview" alt="Preview" class="hidden w-full h-full object-cover" />
+                <span id="vp-photo-empty" class="font-mono-tech text-[10px]" style="color: var(--text-muted);">BA</span>
               </div>
+              <input id="vp-photo-file" type="file" accept="image/*"
+                class="flex-1 text-xs file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold cursor-pointer" />
+            </div>
+            <p class="text-[11px] leading-snug" style="color: var(--text-muted);">
+              Otomatis dipotong presisi 400×400 &amp; dikompres menjadi kode gambar tertanam (Base64) sehingga tidak butuh folder assets di GitHub.
+            </p>
+          </div>
 
               <!-- Bottom Barcode Strip -->
               <div class="pt-3 flex items-center justify-between border-t text-[10px] font-mono-tech" style="border-color: var(--border); color: var(--text-muted);">
@@ -896,14 +911,14 @@
               class="surface-inset flex-1 px-3 py-2 rounded-xl text-xs" style="color: var(--text-main);" />
             <button type="submit" class="surface-inset surface-interactive px-3.5 py-2 rounded-xl font-semibold text-xs shrink-0 cursor-pointer">
               Ubah PIN
-            </button>
-          </form>
-
-          <button id="copy-default-data-btn" type="button"
-            class="w-full py-2.5 rounded-xl font-mono-tech font-semibold text-xs cursor-pointer transition-transform active:scale-95"
-            style="background-color: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong);">
-            Salin Kode DEFAULT_DATA
+          <button id="copy-full-html-btn" type="button"
+            class="w-full py-3 px-4 rounded-xl font-mono-tech font-semibold text-xs cursor-pointer transition-transform active:scale-95"
+            style="background-color: var(--accent); color: var(--accent-contrast);">
+            Salin Kode index.html Lengkap (Dengan Foto)
           </button>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+            Klik tombol di atas setelah mengunggah foto, lalu tempel (paste) seluruh kodenya ke file <strong>index.html</strong> di GitHub Pages agar foto tampil permanen untuk semua pengunjung.
+          </p>
         </div>
       </div>
     </div>
@@ -919,8 +934,8 @@
     /* ==========================================================================
        1. STORAGE KEYS & SHA-256 HASHER
        ========================================================================== */
-    const DATA_KEY = "bamiri_portfolio_v9";
-    const HASH_KEY = "bamiri_owner_hash_v9";
+    const DATA_KEY = "bamiri_portfolio_v10";
+    const HASH_KEY = "bamiri_owner_hash_v10";
 
     function pureJsSha256(ascii) {
       function rightRotate(value, amount) {
@@ -1020,7 +1035,7 @@
         bio: "Merancang antarmuka web modern yang presisi, interaktif, dan ringan di berbagai perangkat. Mengubah ide kompleks menjadi produk digital yang tajam secara visual maupun teknis.",
         email: "bamiriachmadp@gmail.com",
         whatsapp: "081558144640",
-        photo: "assets/profile.jpg",
+        photo: "",
         stats: {
           projects: 6,
           certificates: 4,
@@ -1831,15 +1846,26 @@
 
       const photoEl = document.getElementById("card-photo");
       const fallbackEl = document.getElementById("card-photo-fallback");
-      photoEl.classList.remove("hidden");
-      fallbackEl.classList.add("hidden");
-      fallbackEl.classList.remove("flex");
-      photoEl.onerror = () => {
+      const hasValidDataPhoto = typeof p.photo === "string" && p.photo.startsWith("data:image/");
+
+      if (hasValidDataPhoto) {
+        photoEl.onload = () => {
+          photoEl.classList.remove("hidden");
+          fallbackEl.classList.add("hidden");
+          fallbackEl.classList.remove("flex");
+        };
+        photoEl.onerror = () => {
+          photoEl.classList.add("hidden");
+          fallbackEl.classList.remove("hidden");
+          fallbackEl.classList.add("flex");
+        };
+        photoEl.src = p.photo;
+      } else {
+        photoEl.removeAttribute("src");
         photoEl.classList.add("hidden");
         fallbackEl.classList.remove("hidden");
         fallbackEl.classList.add("flex");
-      };
-      photoEl.src = p.photo || "assets/profile.jpg";
+      }
 
       document.getElementById("stat-projects").dataset.target = p.stats.projects;
       document.getElementById("stat-certs").dataset.target = p.stats.certificates;
@@ -1849,51 +1875,23 @@
       document.getElementById("stat-awards").textContent = p.stats.awards;
 
       updateFavicon(p.monogram);
+      syncVaultPhotoPreview();
     }
 
-    function renderGuestbook() {
-      const list = document.getElementById("guestbook-list");
-      if (!state.guestbook.length) {
-        list.innerHTML = `<p class="text-xs" style="color: var(--text-muted);">Belum ada catatan pengunjung.</p>`;
-        return;
-      }
-      list.innerHTML = state.guestbook
-        .map(
-          (g) => `
-          <div class="surface-inset rounded-2xl p-3.5 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-xs">${escapeHtml(g.name)}</span>
-              ${g.role ? `<span class="font-mono-tech text-[10px]" style="color: var(--accent);">${escapeHtml(g.role)}</span>` : ""}
-            </div>
-            <p class="text-xs leading-relaxed" style="color: var(--text-muted);">${escapeHtml(g.note)}</p>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    /* ==========================================================================
-       10. CONTACT, COPY PILLS & GUESTBOOK HANDLERS
-       ========================================================================== */
-    function copyTextFallback(text, label) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          showToast(label);
-        });
+    function syncVaultPhotoPreview() {
+      const prevImg = document.getElementById("vp-photo-preview");
+      const emptyTag = document.getElementById("vp-photo-empty");
+      if (!prevImg || !emptyTag) return;
+      const hasPhoto = typeof state.profile.photo === "string" && state.profile.photo.startsWith("data:image/");
+      if (hasPhoto) {
+        prevImg.src = state.profile.photo;
+        prevImg.classList.remove("hidden");
+        emptyTag.classList.add("hidden");
       } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(label);
+        prevImg.removeAttribute("src");
+        prevImg.classList.add("hidden");
+        emptyTag.textContent = state.profile.monogram || "BA";
+        emptyTag.classList.remove("hidden");
       }
     }
 
@@ -2114,15 +2112,15 @@
       document.getElementById("vp-bio").value = p.bio;
       document.getElementById("vp-email").value = p.email;
       document.getElementById("vp-wa").value = p.whatsapp;
-      document.getElementById("vp-photo-url").value = p.photo.startsWith("data:") ? "" : p.photo;
       document.getElementById("vp-stat-proj").value = p.stats.projects;
       document.getElementById("vp-stat-cert").value = p.stats.certificates;
       document.getElementById("vp-stat-award").value = p.stats.awards;
 
+      syncVaultPhotoPreview();
       renderVaultItemsList();
     }
 
-    // Compress Uploaded Image to 360x360 JPEG via Canvas
+    // Compress Uploaded Image to Crisp 400x400 WebP/JPEG Embedded Data URL
     document.getElementById("vp-photo-file").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2130,22 +2128,40 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
+          const targetSize = 400;
           const canvas = document.createElement("canvas");
-          canvas.width = 360;
-          canvas.height = 360;
+          canvas.width = targetSize;
+          canvas.height = targetSize;
           const ctx = canvas.getContext("2d");
-          const size = Math.min(img.width, img.height);
-          const sx = (img.width - size) / 2;
-          const sy = (img.height - size) / 2;
-          ctx.drawImage(img, sx, sy, size, size, 0, 0, 360, 360);
-          state.profile.photo = canvas.toDataURL("image/jpeg", 0.84);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+
+          let dataUrl = canvas.toDataURL("image/webp", 0.86);
+          if (!dataUrl.startsWith("data:image/webp")) {
+            dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+          }
+
+          state.profile.photo = dataUrl;
           saveState();
           syncProfileUI();
-          showToast("Foto profil diperbarui (360x360)");
+          showToast("Foto berhasil diunggah & dipasang!");
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
+    });
+
+    document.getElementById("vp-photo-clear").addEventListener("click", () => {
+      state.profile.photo = "";
+      document.getElementById("vp-photo-file").value = "";
+      saveState();
+      syncProfileUI();
+      showToast("Foto profil dihapus");
     });
 
     document.getElementById("vault-profile-form").addEventListener("submit", (e) => {
@@ -2157,9 +2173,6 @@
       state.profile.bio = document.getElementById("vp-bio").value.trim();
       state.profile.email = document.getElementById("vp-email").value.trim();
       state.profile.whatsapp = document.getElementById("vp-wa").value.trim();
-
-      const customUrl = document.getElementById("vp-photo-url").value.trim();
-      if (customUrl) state.profile.photo = customUrl;
 
       state.profile.stats.projects = Number(document.getElementById("vp-stat-proj").value) || 0;
       state.profile.stats.certificates = Number(document.getElementById("vp-stat-cert").value) || 0;
@@ -2186,14 +2199,15 @@
         )
         .join("");
 
-      wrap.querySelectorAll(".del-item-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.items = state.items.filter((x) => x.id !== btn.dataset.delId);
-          saveState();
-          renderVaultItemsList();
-          renderPortfolioTab(currentCategory);
-          showToast("Item dihapus");
-        });
+    document.getElementById("copy-full-html-btn").addEventListener("click", () => {
+      const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serializedState = JSON.stringify(state, null, 2);
+      const updatedDoc = fullDoc.replace(
+        /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
+        `const DEFAULT_DATA = ${serializedState};`
+      );
+      copyTextFallback(updatedDoc, "Kode index.html lengkap + foto disalin!");
+    });
       });
     }
 
